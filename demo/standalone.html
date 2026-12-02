@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Litha Coffee Loading v2.1 · Comptoir Interactif &amp; Hub /defis</title>
+  <style>
+    :root {
+      --bg: #FAF8F2;
+      --bg-alt: #F1EDE2;
+      --surface: #FFFFFF;
+      --ink: #132219;
+      --ink-muted: #3B5244;
+      --accent: #0B663A;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(11, 102, 58, 0.09);
+      --border: #C6D3CA;
+      --border-strong: #5B7566;
+      --sage: #93A89A;
+      --walnut: #7C4A2D;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #101C16;
+      --bg-alt: #16261E;
+      --surface: #14221B;
+      --ink: #EEF4F0;
+      --ink-muted: #B5C8BC;
+      --accent: #4ADE80;
+      --accent-ink: #0D1A14;
+      --accent-soft: rgba(74, 222, 128, 0.12);
+      --border: #2A4035;
+      --border-strong: #688A77;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: var(--accent); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0B663A;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex: none;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button, .tab-link {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      min-height: 44px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    button:hover, .tab-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    button:focus-visible, .tab-link:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .btn-primary, .tab-link[aria-current="page"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.95);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .view[hidden] { display: none; }
+
+    /* Hero Editorial Split */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 32px;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      font-size: 15.5px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preview-frame {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .preview-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Counter Grid */
+    .section {
+      padding-top: 32px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .scenario-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .receipt {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      min-height: 54px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-row:last-child { border-bottom: 0; }
+
+    .control-label {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 13.5px;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .slider-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Jury Proof Hub (/defis) */
+    .jury-banner {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .steps {
+      margin: 14px 0 0;
+      padding-left: 20px;
+      color: var(--ink-muted);
+    }
+
+    .steps li { margin-bottom: 6px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-alt);
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .code-box {
+      position: relative;
+      background: #101C16;
+      color: #EEF4F0;
+      border: 1px solid #2A4035;
+      border-radius: 14px;
+      padding: 16px;
+      overflow-x: auto;
+      font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      color: #EEF4F0;
+      border-color: #688A77;
+      min-height: 44px;
+      font-size: 13px;
+    }
+
+    pre { margin: 0; }
+
+    @media (max-width: 820px) {
+      .hero, .counter-grid {
+        grid-template-columns: 1fr;
+      }
+      .scenario-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#/">
+        <span class="brand-badge" aria-hidden="true">L</span>
+        <span>Litha Coffee Loading · v2.1</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Navigation principale">
+        <a class="tab-link" id="tab-counter" href="#/" aria-current="page">Comptoir interactif</a>
+        <a class="tab-link" id="tab-defis" href="#/defis">Hub Jury /defis</a>
+        <button id="header-theme-btn" type="button" aria-pressed="false">Mode sombre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: INTERACTIVE COUNTER -->
+    <section id="view-counter" class="view">
+      <div class="hero">
+        <div>
+          <h1>Faites couler le café, pas les performances.</h1>
+          <p class="lead">
+            Composant npm zéro dépendance (<strong>v2.1.0</strong>) conçu pour <strong>Litha Espresso Chartres</strong> :
+            machine professionnelle bicolore en SVG natif, verre conique double paroi,
+            API <code>AbortSignal</code>, Web Component <code>&lt;litha-coffee-loader&gt;</code>, sobriété GPU et accessibilité WCAG 2.2 AA.
+          </p>
+          <div class="hero-actions">
+            <button id="btn-quick-demo" class="btn-primary" type="button">Lancer un espresso (3,5 s)</button>
+            <button id="btn-jury-jump" type="button">Ouvrir la fiche /defis</button>
+          </div>
+        </div>
+
+        <div class="preview-frame">
+          <div id="live-preview-mount"></div>
+          <div class="preview-caption">
+            <span>Aperçu temps réel · <code>createCoffeePreview()</code></span>
+            <strong id="preview-pct-label">78 %</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="section counter-grid">
+        <!-- ReadableStream Scenarios + AbortSignal -->
+        <div class="panel-box">
+          <h2>Scénarios <code>ReadableStream</code> &amp; <code>AbortSignal</code></h2>
+          <p style="margin-top:0;color:var(--ink-muted);font-size:14px;">
+            Chaque essai lit un flux local octet par octet pour mesurer une progression authentique dans votre navigateur.
+          </p>
+          <div class="scenario-list">
+            <button id="sc-known" class="btn-primary" type="button">Taille connue (octets)</button>
+            <button id="sc-unknown" type="button">Durée inconnue (gouttes)</button>
+            <button id="sc-instant" type="button">Lecture mémoire (&lt;120ms)</button>
+            <button id="sc-error" type="button">Interruption réseau</button>
+            <button id="sc-abort" type="button">Tester AbortSignal (timeout 1,5 s)</button>
+            <button id="sc-cancel-active" type="button">Annuler le flux actif</button>
+          </div>
+          <div class="receipt" id="stream-receipt" role="status" aria-live="polite">
+            Prêt au comptoir : lancez un scénario pour inspecter les octets lus, la durée et les signaux d'annulation.
+          </div>
+        </div>
+
+        <!-- Manual Slider + Live Customization -->
+        <div class="panel-box">
+          <h2>Contrôle manuel &amp; personnalisation</h2>
+          <div class="slider-wrap" style="padding-bottom:14px;border-bottom:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label for="manual-slider" class="control-label">Niveau d'extraction manuel</label>
+              <strong id="slider-readout" style="font-variant-numeric:tabular-nums;color:var(--accent);">78 %</strong>
+            </div>
+            <input id="manual-slider" type="range" min="0" max="100" value="78" />
+            <div class="inline-actions" style="margin-bottom:0;">
+              <button id="btn-open-manual" type="button">Ouvrir modale à ce niveau</button>
+              <button id="btn-mark-ready" type="button">Tester état 100 % (prêt)</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Boisson</span>
+            <div class="seg-group" role="group" aria-label="Choix de la boisson">
+              <button class="seg-btn" data-drink="espresso" aria-pressed="true" type="button">Espresso</button>
+              <button class="seg-btn" data-drink="lungo" aria-pressed="false" type="button">Lungo</button>
+              <button class="seg-btn" data-drink="cappuccino" aria-pressed="false" type="button">Cappuccino</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Présentation</span>
+            <div class="seg-group" role="group" aria-label="Mode de présentation">
+              <button class="seg-btn" data-mode="modal" aria-pressed="true" type="button">Modal</button>
+              <button class="seg-btn" data-mode="adaptive" aria-pressed="false" type="button">Adaptive Dock</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Options UX &amp; Accessibilité</span>
+            <div class="seg-group">
+              <button class="seg-btn" id="toggle-eco" aria-pressed="true" type="button">Messages RSE</button>
+              <button class="seg-btn" id="toggle-sound" aria-pressed="false" type="button">Son Web Audio</button>
+              <button class="seg-btn" id="toggle-rm" aria-pressed="false" type="button">Reduced Motion</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Web Component Bench -->
+      <div class="section">
+        <div class="panel-box">
+          <h2>Banc d'essai Web Component <code>&lt;litha-coffee-loader&gt;</code></h2>
+          <p style="margin-top:0;color:var(--ink-muted);font-size:14px;">
+            Démontre la mise à jour déclarative <code>10 % → 40 % → 75 % → 100 %</code> sur la balise native sans fermer ni rouvrir <code>&lt;dialog&gt;</code> (<code>litha-open = 1</code>).
+          </p>
+          <div class="inline-actions">
+            <button id="btn-wc-demo" class="btn-primary" type="button">Tester &lt;litha-coffee-loader&gt; en direct</button>
+          </div>
+          <div class="receipt" id="wc-receipt" role="status" aria-live="polite">
+            En attente : cliquez pour piloter la balise &lt;litha-coffee-loader&gt; et compter ses événements DOM.
+          </div>
+          <litha-coffee-loader id="live-wc" auto-close="true" close-delay="1200" show-delay="0"></litha-coffee-loader>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: /defis JURY PROOF HUB -->
+    <section id="view-defis" class="view" hidden>
+      <div class="jury-banner">
+        <div>
+          <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:var(--accent);">LA NUIT DE L'INFO 2026 · 20ᵉ ÉDITION</p>
+          <h1 style="margin:0;font-size:1.65rem;">Litha Coffee Loading – Faites couler le café, pas les performances !</h1>
+          <p style="margin:6px 0 0;color:var(--ink-muted);">Partenaire : <strong>Litha Espresso Chartres</strong> · Hub : Lycée Fulbert · Paquet npm : <code>litha-coffee-loading@2.1.0</code></p>
+        </div>
+        <button id="btn-jury-15s" class="btn-primary" type="button">Lancer le test jury (15 s)</button>
+      </div>
+
+      <div class="section counter-grid">
+        <div class="panel-box">
+          <h2>Scénario de vérification jury en 15 secondes</h2>
+          <ol class="steps">
+            <li>Cliquez sur <strong>« Lancer le test jury (15 s) »</strong> : la modale s'ouvre en mode adaptatif avec un flux <code>ReadableStream</code> mesuré, le focus initial sur « En arrière-plan » (<code>autofocus</code>).</li>
+            <li>Observez l'apparition immédiate du café dès <code>1–2 %</code>, le double jet sans espace d'air, la vapeur confinée sous les buses et les messages RSE sourcés <strong>ADEME / Think+</strong>.</li>
+            <li>Appuyez sur <strong>Échap</strong> pour voir glisser le <code>.dock</code> discret (<code>role="region"</code>), puis cliquez sur <strong>Afficher</strong> pour revenir à la modale.</li>
+            <li>À <code>100 %</code>, vérifiez l'indicateur émeraude sur l'écran de la machine, la coupure propre du jet et la stabilité verticale (zéro rebond de hauteur).</li>
+          </ol>
+        </div>
+
+        <div class="panel-box">
+          <h2>Preuves statiques &amp; mathématiques vérifiées (v2.1.0)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Critère vérifié</th><th>Valeur dans le dépôt v2.1.0</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Dépendances runtime</td><td><strong>0 dépendance</strong> (ESM + <code>.d.ts</code> + <code>./element</code>)</td></tr>
+                <tr><td>Poids <code>dist/litha.js</code> minifié</td><td><strong id="bundle-size-cell" data-bundle-size>13.79 Ko gzip · 12.40 Ko brotli (41.5 Ko brut — SVG + CSS + Web Audio inclus)</strong></td></tr>
+                <tr><td>Tree Shaking</td><td><code>"sideEffects": ["./dist/element.js"]</code> vérifié</td></tr>
+                <tr><td>Hygiène GPU / CSS</td><td><strong>0</strong> <code>will-change</code>, <strong>0</strong> <code>background-position</code>, <strong>0</strong> <code>backdrop-filter</code>, LEDs en <code>&lt;radialGradient&gt;</code></td></tr>
+                <tr><td>Contraste WCAG 2.2</td><td>Texte <strong>15.56:1</strong> / <strong>15.70:1</strong> · Pistes <strong>≥ 3.43:1</strong> · Cappuccino <strong>8.83:1</strong> · Cibles <strong>44×44 px</strong></td></tr>
+                <tr><td>Sources RSE intégrées</td><td>Torréfaction granulés de bois Rodez (−75 % CO₂, <strong>ADEME</strong>), ACV <strong>Think+</strong>, voilier-cargo, commerce équitable</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box">
+            <strong>Transparence métriques navigateur :</strong> les FPS réels, la mémoire GPU et les Core Web Vitals (LCP/INP/CLS) se mesurent dans votre navigateur via <em>Chrome DevTools (Performance + Paint flashing)</em>, <em>Lighthouse Timespan</em>, l'API <code>LoAF</code> et <code>npm run test:e2e</code> (Playwright + <code>@axe-core/playwright</code>).
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Registre des actifs &amp; licences (Anti-disqualification)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Actif</th><th>Technique</th><th>Licence</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Machine Litha &amp; verre double paroi</td><td>Inline SVG original (<code>viewBox="0 0 320 264"</code>, axe <code>cx = 160</code>)</td><td>MIT (100 % code)</td></tr>
+              <tr><td>Icônes RSE (tasse, granulés, voilier, feuille, équitable)</td><td>Inline SVG monoline arrondi (<code>#0B663A</code>)</td><td>MIT (100 % code)</td></tr>
+              <tr><td>Son d'extraction espresso (optionnel)</td><td>Synthèse <code>Web Audio API</code> avec cache <code>AudioBuffer</code> (0 fichier audio)</td><td>MIT (100 % code)</td></tr>
+              <tr><td>Typographie</td><td>Pile système native (0 requête réseau externe)</td><td>Natif OS/Navigateur</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Intégration rapide (copier-coller)</h2>
+        <div class="code-box">
+          <div class="code-header">
+            <span>Installation · JS API (<code>AbortSignal</code>) · Web Component (<code>/element</code>)</span>
+            <button id="copy-snippet-btn" class="copy-btn" type="button">Copier l'extrait</button>
+          </div>
+          <pre id="snippet-code">npm install litha-coffee-loading
+
+// 1) API JS pure (tree-shakeable &amp; SSR-safe) avec AbortSignal
+import { createLithaLoader } from 'litha-coffee-loading';
+
+const coffee = createLithaLoader({
+  theme: 'light',
+  beverage: 'espresso',
+  presentation: 'adaptive',
+});
+
+await coffee.track(
+  async (update, signal) =&gt; {
+    const res = await fetch('/api/data', { signal });
+    update(100);
+    return res.json();
+  },
+  { initialPercent: 0, signal: AbortSignal.timeout(15000) }
+);
+
+// 2) Web Component auto-enregistré (préservé par sideEffects)
+import 'litha-coffee-loading/element';
+// &lt;litha-coffee-loader open progress="45" theme="light"&gt;&lt;/litha-coffee-loader&gt;</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+(()=>{
+const RM=`*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+.scene[data-state="running"] .dual-stream-wrap{opacity:0!important}
+.scene:is([data-state="ready"],[data-state="preview"]) .steam-group{opacity:1!important}
+.scene:is([data-state="ready"],[data-state="preview"]) .wisp{opacity:.85!important;transform:none!important}
+.progress-wrap[data-unknown="true"] .progress-fill{width:45%;transform:translate3d(60%,0,0)!important}`;const rmHost=RM.split('\n').map(r=>{const i=r.indexOf('{');return r.slice(0,i).split(',').map(s=>`:host([data-reduced-motion="true"]) ${s}`).join(',')+r.slice(i)}).join('');const styles=`:host{display:block;--s:var(--litha-paper,#FAF8F2);--s2:#F1EDE2;--ink:#132219;--mut:#3B5244;--ac:var(--litha-accent,#0B663A);--aci:#fff;--ach:#084E2C;--tg:#CBD7CF;--tb:#738A7C;--bb:#5B7566;--bh:rgba(11,102,58,.08);--dv:#D6DFD8;--g1:#22382D;--g2:#15251D;--bd:rgba(16,28,22,.78);--sh:rgba(16,28,22,.28);--e:cubic-bezier(.22,1,.36,1);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}`+`:host([data-theme="dark"]){--s:var(--litha-paper,#101C16);--s2:#172820;--ink:#EEF4F0;--mut:#B5C8BC;--ac:var(--litha-accent,#4ADE80);--aci:#0D1A14;--ach:#6EE7A0;--tg:#24382E;--tb:#557564;--bb:#688A77;--bh:rgba(74,222,128,.12);--dv:#263B30;--g1:#182A21;--g2:#0E1913;--bd:rgba(7,13,10,.84);--sh:rgba(0,0,0,.56)}`+`:host([data-litha-preview]){container-type:inline-size}*,*::before,*::after{box-sizing:border-box}`+`.panel{width:min(448px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden auto;padding:0;border:1px solid var(--bb);border-radius:20px;color:var(--ink);background:var(--s);box-shadow:0 24px 64px var(--sh);font:15px/1.5 inherit}`+`.panel::backdrop{background:var(--bd)}.panel[open]{display:block;animation:lk-in .26s var(--e) both}`+`@keyframes lk-in{from{opacity:0;transform:translate3d(0,10px,0) scale(.98)}to{opacity:1;transform:none}}`+`.top,.brand-lockup,.top-actions,.line,.eco-bar,.action-wrap,.dock{display:flex;align-items:center}`+`.top,.line,.action-wrap{justify-content:space-between}.line{align-items:baseline;gap:12px}`+`.top{gap:10px;padding:10px 14px 10px 18px;border-bottom:1px solid var(--dv)}`+`.brand-lockup{gap:9px;min-width:0}.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--ac);flex:none}`+`.brand-copy{display:flex;flex-direction:column;min-width:0;line-height:1.15}`+`.top-brand,.top-tagline,.dock-title,.dock .dock-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}`+`.top-brand{font:700 13px/1.15 inherit;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}`+`.top-tagline{font:600 10.5px/1.15 inherit;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}`+`.top-actions{gap:8px;flex:none}`+`button{font:inherit;cursor:pointer;color:var(--ink);background:0 0;border:1px solid var(--bb);border-radius:10px;min-width:44px;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .18s,border-color .18s,transform .14s,color .18s}`+`button:hover{background:var(--bh);border-color:var(--ac)}button:active{transform:translate3d(0,1px,0) scale(.98)}`+`button:focus-visible{outline:2px solid var(--ac);outline-offset:3px;scroll-margin-block:12px}`+`.icon-btn,.dismiss-btn.is-icon{width:44px;padding:0}.icon-btn[aria-pressed="true"]{border-color:var(--ac);color:var(--ac);background:var(--bh)}`+`.dismiss-btn{font-size:13px;font-weight:600}.dismiss-btn.is-icon{font-size:20px;line-height:1}`+`.scene{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:320/264;max-height:280px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,var(--g1),var(--g2) 82%);--p:0;--fill-travel:48.5px}`+`:host([data-litha-preview]) .scene{border-radius:16px;max-height:300px}.litha-svg{width:100%;height:100%;max-width:320px;display:block}`+`.led-glow{opacity:.42;transition:opacity .4s}.scene[data-state="running"] .led-glow{animation:lk-led 1.8s ease-in-out infinite}`+`.scene:is([data-state="ready"],[data-state="preview"]) .led-glow{opacity:.92;animation:none}`+`@keyframes lk-led{0%,100%{opacity:.35}50%{opacity:.92}}`+`.hopper-beans,.dual-stream-wrap,.crema-layer,.wisp{transform-box:fill-box}`+`.hopper-beans{transform-origin:center}.scene[data-state="running"][data-phase="grind"] .hopper-beans{animation:lk-gr .22s ease-in-out infinite}`+`@keyframes lk-gr{0%,100%{transform:none}35%{transform:translate3d(-.6px,.5px,0)}70%{transform:translate3d(.6px,-.4px,0)}}`+`.screen-dot{fill:#3E4D45;transition:fill .25s}`+`.scene[data-beverage="espresso"] .screen-dot[data-drink="espresso"],.scene[data-beverage="lungo"] .screen-dot[data-drink="lungo"],.scene[data-beverage="cappuccino"] .screen-dot[data-drink="cappuccino"]{fill:#4ADE80}`+`.screen-ready-indicator{opacity:0;transition:opacity .35s}.scene[data-state="ready"] .screen-ready-indicator{opacity:1}`+`.dual-stream-wrap{transform-origin:center bottom;opacity:0;transform:scaleY(0);transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .22s}`+`.scene[data-state="running"] .dual-stream-wrap{opacity:1;transform:scaleY(1);transform-origin:center top}`+`.scene[data-state="ready"] .dual-stream-wrap{opacity:0;transform:scaleY(0);transform-origin:center bottom}`+`.scene[data-state="running"][data-unknown="false"] .stream-flow-ticks{animation:lk-st .42s linear infinite}`+`@keyframes lk-st{from{transform:translate3d(0,-16px,0)}to{transform:none}}`+`.scene[data-state="running"][data-unknown="true"] .dual-stream-solid,.stream-drops{opacity:0}.scene[data-state="running"][data-unknown="true"] .stream-drops{opacity:1}`+`.scene[data-state="running"][data-unknown="true"] .drop-a{animation:lk-dr 1.08s cubic-bezier(.55,.08,.85,.68) infinite}`+`.scene[data-state="running"][data-unknown="true"] .drop-b{animation:lk-dr 1.08s cubic-bezier(.55,.08,.85,.68) .54s infinite}`+`@keyframes lk-dr{0%{opacity:0;transform:scaleY(.75)}12%{opacity:1;transform:translate3d(0,5px,0)}92%{opacity:.95;transform:translate3d(0,77px,0) scaleY(1.22)}100%{opacity:0;transform:translate3d(0,82px,0) scaleY(.8)}}`+`.liquid-rise{transform:translate3d(0,calc((1 - var(--p,0)) * var(--fill-travel)),0);transition:transform .38s var(--e)}`+`.scene[data-state="running"][data-unknown="true"] .liquid-rise{animation:lk-sw 2.1s ease-in-out infinite}`+`@keyframes lk-sw{0%,100%{transform:translate3d(0,39px,0)}50%{transform:translate3d(0,35px,0)}}`+`.wave-front{animation:lk-wa 2.6s linear infinite}.wave-back{animation:lk-wb 3.8s linear infinite}`+`.scene:is([data-state="ready"],[data-state="preview"]) :is(.wave-front,.wave-back){animation-duration:7.5s}`+`@keyframes lk-wa{from{transform:none}to{transform:translate3d(-48px,0,0)}}@keyframes lk-wb{from{transform:translate3d(-48px,0,0)}to{transform:none}}`+`.crema-layer{transform-origin:center top;transition:transform .45s var(--e)}.scene[data-beverage="lungo"] .crema-layer{transform:scaleY(.72)}.scene[data-beverage="cappuccino"] .crema-layer{transform:scaleY(1.42)}`+`.cappuccino-mark-bg{opacity:0;transition:opacity .32s}.scene[data-beverage="cappuccino"] .cappuccino-mark-bg{opacity:clamp(0,calc((var(--p,0) - .35) * 1.5),.8)}`+`.glass-brand-mark{opacity:clamp(.24,calc(.24 + var(--p,0) * .76),1);transition:opacity .35s}`+`.steam-group{opacity:clamp(0,calc((var(--p,0) - .42) * 1.75),1);transition:opacity .85s}`+`.scene:is([data-state="ready"],[data-state="preview"]) .steam-group{opacity:1}.scene[data-unknown="true"] .steam-group{opacity:0}`+`.wisp{transform-origin:center bottom;opacity:0}`+`.scene:is([data-state="running"],[data-state="ready"],[data-state="preview"]) .wisp-1{animation:lk-sm 3.6s ease-in-out infinite}`+`.scene:is([data-state="running"],[data-state="ready"],[data-state="preview"]) .wisp-2{animation:lk-sm 4.5s ease-in-out .9s infinite}`+`.scene:is([data-state="running"],[data-state="ready"],[data-state="preview"]) .wisp-3{animation:lk-sm 5.2s ease-in-out 1.7s infinite}`+`@keyframes lk-sm{0%{opacity:0;transform:translate3d(0,2px,0) scaleY(.88)}30%{opacity:.92;transform:scaleY(.96)}72%{opacity:.46;transform:translate3d(2px,-4px,0) scaleX(1.05) scaleY(1.03)}100%{opacity:0;transform:translate3d(-1px,-7px,0) scaleX(1.08) scaleY(1.05)}}`+`.status{padding:16px 20px 18px}h2{font:700 18px/1.3 inherit;margin:0;color:var(--ink)}`+`.value{color:var(--ac);font:700 15px/1.3 inherit;font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:right;flex:none}`+`.progress-wrap{position:relative;height:10px;margin:12px 0 8px;border-radius:999px;background:var(--tg);border:1px solid var(--tb);overflow:hidden}`+`.progress-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}`+`.progress-fill{position:absolute;inset:0;border-radius:999px;background:var(--ac);transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .34s var(--e)}`+`.progress-wrap[data-unknown="true"] .progress-fill{width:38%;transform:translate3d(-100%,0,0);transition:none;animation:lk-br 1.45s cubic-bezier(.4,0,.2,1) infinite}`+`@keyframes lk-br{0%{transform:translate3d(-105%,0,0)}100%{transform:translate3d(275%,0,0)}}`+`.label{margin:0;font-size:13.5px;line-height:1.45;color:var(--mut);min-height:42px;display:flex;align-items:center}`+`.footer-slot{display:grid;align-items:center;margin-top:10px;min-height:66px}.footer-slot>*{grid-area:1/1}`+`.eco-bar{gap:10px;padding:8px 12px;min-height:66px;border-radius:12px;background:var(--s2);border:1px solid var(--dv);color:var(--mut);font-size:12px;line-height:1.35;opacity:1;visibility:visible;transition:opacity .28s,visibility .28s}`+`.eco-bar.is-hidden,.action-wrap{opacity:0;visibility:hidden;pointer-events:none}`+`.eco-icon-slot{display:inline-flex;align-items:center;justify-content:center;flex:none;transition:opacity .18s}`+`.eco-icon{width:22px;height:22px;flex:none;color:var(--ac)}.eco-text{margin:0;transition:opacity .18s}`+`.action-wrap{gap:10px;transition:opacity .28s,visibility .28s}.action-wrap.is-visible{opacity:1;visibility:visible;pointer-events:auto}`+`.ready-note{font-size:12.5px;font-weight:600;color:var(--ac);margin:0}`+`.action{background:var(--ac);color:var(--aci);border-color:var(--ac);font-weight:700;padding:0 18px;flex:none}`+`.action:hover{background:var(--ach);border-color:var(--ach);color:var(--aci)}`+`.dock{position:fixed;z-index:10000;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;gap:12px;width:max-content;max-width:calc(100vw - 24px);padding:10px 12px;border:1px solid var(--bb);border-radius:16px;background:var(--s);color:var(--ink);box-shadow:0 12px 32px var(--sh);font:14px/1.4 inherit;--p:0;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,12px,0);transition:opacity .24s,transform .26s var(--e),visibility .24s}`+`.dock[data-open="true"]{opacity:1;visibility:visible;pointer-events:auto;transform:none}.dock button{flex:none}`+`.dock-copy{min-width:0;overflow:hidden}.dock-title{display:block;font-weight:700;font-size:13.5px;color:var(--ink)}`+`.dock .dock-label{display:block;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}`+`.mini-glass-svg{width:28px;height:34px;flex:none;display:block}`+`.mini-liquid{transform:translate3d(0,calc((1 - var(--p,0)) * 22px),0);transition:transform .32s var(--e)}`+`.dock[data-unknown="true"][data-state="running"] .mini-liquid{animation:lk-mn 1.8s ease-in-out infinite}`+`@keyframes lk-mn{0%,100%{transform:translate3d(0,17px,0)}50%{transform:translate3d(0,13px,0)}}`+`.announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`+`@media (max-height:560px){.scene{max-height:186px}.status{padding:12px 16px 14px}.footer-slot{margin-top:8px}}`+`@media (max-width:400px){.top{padding:8px 12px 8px 14px}.status{padding:14px 16px 16px}h2{font-size:16.5px}}`+`${rmHost}@media (prefers-reduced-motion:reduce){${RM}}:host([data-paused="true"]) :is(*,*::before,*::after){animation-play-state:paused!important}`;let sharedSheet=null;function applyStyles(root,nonce){if(!nonce&&typeof CSSStyleSheet!=='undefined'&&typeof CSSStyleSheet.prototype?.replaceSync==='function'&&'adoptedStyleSheets' in root){try{if(!sharedSheet){sharedSheet=new CSSStyleSheet();sharedSheet.replaceSync(styles)}root.adoptedStyleSheets=[...root.adoptedStyleSheets,sharedSheet];return null}catch{}
+}
+const s=document.createElement('style');if(nonce)s.nonce=nonce;s.textContent=styles;root.append(s);return s;}
+let instanceCounter=0;const nextUid=(p='litha')=>`${p}-${++instanceCounter}`;const iconSvg=(c,s,b)=>`<svg${c?` class="${c}"`:''}${s?` width="${s}" height="${s}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;const ECO_ICONS={cup:iconSvg('eco-icon',0,'<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9zm11 1h2a2.5 2.5 0 0 1 0 5h-2M8.5 5.5c0-1 .8-1.5.8-2.5M12 5.5c0-1 .8-1.5.8-2.5"/>'),wood:iconSvg('eco-icon',0,'<path d="M12 3c3.5 3.6 5.5 6.7 5.5 10a5.5 5.5 0 1 1-11 0C6.5 9.7 8.5 6.6 12 3zm0 9v6m-2.5-2.5L12 13l2.5 2.5"/>'),sail:iconSvg('eco-icon',0,'<path d="M12 3v13m0-12 7 10h-7m0-7-6 7h6M4 18c2.2 1.8 4.4 1.8 6.6 0 2.2 1.8 4.4 1.8 6.6 0 1 .8 1.9 1.2 2.8 1.2"/>'),leaf:iconSvg('eco-icon',0,'<path d="M6 20c0-8 5-14 14-15-1 9-6 15-14 15zm0 0 7-7"/>'),handshake:iconSvg('eco-icon',0,'<circle cx="12" cy="12" r="9"/><path d="M7.5 12.5 10 10l2 1.8 2.5-2.3 2 2m-7 3L12 16l4-3.5"/>'),};const DEFAULT_ECO_TIPS=[
+{icon:'wood',text:'Torréfaction aux granulés de bois à Rodez (−75 % de CO₂, source ADEME).'},{icon:'sail',text:'Transport d’une partie de nos cafés par voilier-cargo (objectif 90 % en 2030).'},{icon:'leaf',text:'Emballages biosourcés & démarche écoresponsable (ACV Think+ / ADEME).'},{icon:'handshake',text:'Rémunération équitable des producteurs · Made with respect.'},];const SND='<path d="M11 5 6 9H3v6h3l5 4V5z"/>';const SOUND_ICON_OFF=iconSvg('',18,`${SND}<path d="m22 9-6 6m0-6 6 6"/>`);const SOUND_ICON_ON=iconSvg('',18,`${SND}<path d="M15.5 8.5a5 5 0 0 1 0 7m3.3-9.7a9 9 0 0 1 0 12.4"/>`);const OG='M129.5 172h61l-9 59q-1.3 5-8 5h-27q-6.7 0-8-5Z';const IG='M134.5 176h51l-8 48q-1.2 6-8 6h-19q-6.8 0-8-6Z';const stp=a=>a.map(([o,c,p])=>`<stop offset="${o}%" stop-color="${c}"${p!==undefined?` stop-opacity="${p}"`:''}/>`).join('');const lg=(id,d,a)=>`<linearGradient id="${id}" ${d}>${stp(a)}</linearGradient>`;const rc=a=>a.map(([x,y,w,h,r,f,e])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:''}${f?` fill="${f}"`:''}${e?` ${e}`:''}/>`).join('');const BEANS=[[138,30,5.2,3.4,-18,'#6B3E22'],[149,32,5.4,3.5,14,'#522D17'],[160,29,5.2,3.4,-10,'#7A482A'],[171,32,5.4,3.5,20,'#5B331B'],[182,30,5,3.3,-15,'#6F4124'],[144,24,4.6,3,12,'#754528'],[156,23,4.8,3,-22,'#5B331B'],[168,24,4.6,3,8,'#6D4024'],[178,24,4.4,2.8,-12,'#4F2B16']].map(([x,y,a,b,r,f])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} ${x} ${y})" fill="${f}"/>`).join('');const DOTS=[[149,63,'espresso'],[162,63,'lungo'],[149,74,'cappuccino'],[162,74],[149,85],[162,85]].map(([x,y,d])=>`<rect class="screen-dot"${d?` data-drink="${d}"`:''} x="${x}" y="${y}" width="9" height="8" rx="1.5"/>`).join('');const BODY_A=rc([[93,42,4,198,0,'#2A302D','fill-opacity=".5"'],[112,39,96,203,3,'#F6F7F4'],[202,39,6,203,2,'#E3E7E2'],[122,130,76,106,4,'#151D19'],[124,132,72,104,3,'#1B2520'],[127,142,2.4,90,1.2,'#A6B0AA','fill-opacity=".65"'],[125.5,146,5.4,8,1.5,'#C6CEC9']]);const BODY_B=rc([[146,114,28,20,3,'#232826'],[153.2,132,3.6,8,1.4,'#D4DBD7'],[163.2,132,3.6,8,1.4,'#D4DBD7'],[110,236,100,7,3,'#1B211E'],[122,236,76,2.4,1.2,'#8A968F','fill-opacity=".72"']]);const D1='x1="0" y1="0" x2="1" y2="1"',D2='x1="0" y1="0" x2="0" y2="1"';function buildIllustration(u){return `<div class="scene" data-state="idle" data-unknown="false" data-beverage="espresso" data-phase="pour" aria-hidden="true"><svg class="litha-svg" viewBox="0 0 320 264" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>`+lg(`${u}-w`,D1,[[0,'#8C5636'],[50,'#7C4A2D'],[100,'#60361F']])+lg(`${u}-m`,D1,[[0,'#9CA6A0'],[52,'#7B8580'],[100,'#656F6A']])+`<radialGradient id="${u}-led-halo" cx="50%" cy="50%" r="50%">${stp([[0,'#4ADE80','.92'],[44,'#4ADE80','.42'],[78,'#6BBF8E','.14'],[100,'#4ADE80',0]])}</radialGradient>`+`<filter id="${u}-s" x="-40%" y="-30%" width="180%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>`+`<clipPath id="${u}-sc"><rect x="149" y="139" width="22" height="90"/></clipPath><clipPath id="${u}-ig"><path d="${IG}"/></clipPath>`+lg(`${u}-e`,D2,[[0,'#3B1D0E'],[32,'#1E0D06'],[72,'#1A0B05'],[100,'#0E0603']])+lg(`${u}-crema`,D2,[[0,'#E6B882'],[58,'#C88A4B'],[100,'#75411D']])+lg(`${u}-foam`,D2,[[0,'#FFF9F0'],[65,'#EDD8BE'],[100,'#C88A4B']])+lg(`${u}-sf`,'x1="0" y1="1" x2="0" y2="0"',[[0,'#fff',0],[35,'#F5F0E6','.24'],[72,'#fff','.16'],[100,'#fff',0]])+lg(`${u}-gb`,'x1="0" y1="0" x2="1" y2="0"',[[0,'#fff','.24'],[22,'#fff','.06'],[78,'#fff','.04'],[100,'#fff','.22']])+`</defs><g class="layer-backdrop"><circle cx="160" cy="138" r="108" fill="#93A89A" fill-opacity=".88"/><rect x="88" y="34" width="144" height="208" rx="4" fill="url(#${u}-w)"/><path d="M104 34v208m18-208v208m18-208v208m40-208v208m18-208v208m18-208v208" stroke="#5A321C" stroke-opacity=".28" stroke-width="1.2"/><rect x="52" y="242" width="216" height="10" rx="5" fill="#E6EAE4" fill-opacity=".92"/><ellipse cx="160" cy="242" rx="64" ry="5" fill="#0B1410" fill-opacity=".32"/></g>`+`<g class="layer-hopper"><rect x="126" y="16" width="68" height="24" rx="4" fill="#231914" fill-opacity=".82" stroke="#D2DAD5" stroke-opacity=".65" stroke-width="1.2"/><g class="hopper-beans">${BEANS}</g><rect x="124" y="14" width="72" height="4" rx="2" fill="#222625"/><path d="M130 19h60" stroke="#fff" stroke-opacity=".35"/></g>`+`<g class="layer-machine-body"><path d="M92 42q0-3 3-3h17v203H95q-3 0-3-3Z" fill="#181C1A"/>${BODY_A}<g class="led-glow"><ellipse cx="132" cy="87" rx="11" ry="42" fill="url(#${u}-led-halo)"/><ellipse cx="188" cy="87" rx="11" ry="42" fill="url(#${u}-led-halo)"/>${rc([[130.4,54,2.2,66,1.1,'#4ADE80'],[187.4,54,2.2,66,1.1,'#4ADE80']])}</g><rect x="132" y="49" width="56" height="75" rx="4" fill="url(#${u}-m)" stroke="#C6CEC9" stroke-opacity=".45" stroke-width=".9"/><rect x="145" y="58" width="30" height="40" rx="3" fill="#151C18" stroke="#36423C" stroke-width=".9"/><g class="screen-drinks">${DOTS}</g><g class="screen-ready-indicator"><rect x="146.5" y="59.5" width="27" height="37" rx="2.2" fill="#0D261A" stroke="#4ADE80" stroke-width=".9"/><circle cx="160" cy="75" r="7.5" fill="#0B663A" stroke="#4ADE80" stroke-width="1.2"/><path d="M156.4 75.2l2.5 2.5 4.9-5.2" stroke="#EEF4F0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="152" y="88" width="16" height="2.4" rx="1.2" fill="#4ADE80"/></g>${BODY_B}<path d="M158 119l2-3 2 3Z" fill="#8C9791"/></g>`+`<g class="dual-stream-wrap" clip-path="url(#${u}-sc)"><g class="dual-stream-solid">${rc([[154,139.5,2,90,1,'#4A2411'],[164,139.5,2,90,1,'#4A2411']])}<path class="stream-flow-ticks" d="M154.9 140v90m10-82v90" stroke="#C88A4B" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="7 9"/></g><g class="stream-drops" fill="#8C4F24"><ellipse class="drop-a" cx="155" cy="143" rx="1.7" ry="4.2"/><ellipse class="drop-b" cx="165" cy="143" rx="1.7" ry="4.2"/></g></g>`+`<g class="layer-glass-back"><path d="${OG}" fill="url(#${u}-gb)"/><path d="${IG}" fill="#0D1410" fill-opacity=".28" stroke="#fff" stroke-opacity=".24" stroke-width=".9"/></g>`+`<g clip-path="url(#${u}-ig)"><g class="liquid-rise"><rect x="126" y="186" width="68" height="106" fill="url(#${u}-e)"/><g class="wave-back"><path d="M114 189q12-3 24 0t24 0 24 0 24 0 24 0v13H114Z" fill="#A86A35" fill-opacity=".55"/></g><g class="crema-layer"><g class="wave-front"><path class="crema-fill" d="M114 183q12 3 24 0t24 0 24 0 24 0 24 0v15H114Z" fill="url(#${u}-crema)"/></g></g></g></g>`+`<g class="layer-glass-front" stroke="#fff" stroke-linecap="round"><path d="${OG}" stroke-opacity=".62" stroke-width="1.35"/><path d="M143 233.2h34" stroke-opacity=".48" stroke-width="2"/><path d="M135.5 178l6.3 47" stroke-opacity=".42" stroke-width="1.8"/><path d="M184.5 178l-5.7 46" stroke-opacity=".22" stroke-width="1.2"/><ellipse cx="160" cy="172" rx="30.5" ry="2.2" fill="#fff" fill-opacity=".16" stroke-opacity=".72"/><rect class="cappuccino-mark-bg" x="142.5" y="187.5" width="35" height="31.5" rx="4" fill="#132219" stroke="none"/><g class="glass-brand-mark" fill="#fff"><path d="M149 189.5c-3 7-3.8 13-1.5 15 2.3 1.4 5.1-1.5 6.5-4.2" fill="none" stroke-width="1.85"/><circle cx="155.2" cy="194.7" r=".95" stroke="none"/><path d="M155.2 197.7c-.4 3.2-.4 5.6.3 6.8m3.9-11.8l-1.2 11.8" fill="none" stroke-width="1.55"/><path d="M154.5 197.1q5.3 1.2 10.3-1.8" fill="none" stroke-width="1.35"/><path d="M164.2 192.1l-1.8 14.2m.6-5.6c1.5-2.2 3.6-2 3.4.8l-.3 3" fill="none" stroke-width="1.5"/><path d="M172.4 199.9c-2.2-1.2-4 .6-3.8 3 .2 1.9 2.6 1.6 3.8-.6l1 2" fill="none" stroke-width="1.45"/><path d="M144.5 206.7h2.5m4.5 0h9.3m3.7 0h11v11h-31Z" fill="none" stroke-width="1.05" stroke-linejoin="round"/><text x="160" y="215.1" text-anchor="middle" stroke="none" font-family="system-ui,sans-serif" font-size="6.8" font-weight="800" letter-spacing=".9">ESPRESSO</text></g></g>`+`<g class="steam-group" filter="url(#${u}-s)" stroke="url(#${u}-sf)" stroke-linecap="round"><path class="wisp wisp-1" d="M 149 168 C 146 162.5, 151.5 158, 149 153" stroke-width="1.8"/><path class="wisp wisp-2" d="M 160 167.5 C 162.8 161.5, 157.4 157, 160.2 152.5" stroke-width="2"/><path class="wisp wisp-3" d="M 171 168 C 168.5 162.5, 173.5 158, 170.8 153.5" stroke-width="1.6"/></g></svg></div>`;}
+const buildMiniGlass=u=>`<svg class="mini-glass-svg" viewBox="0 0 28 34" fill="none" aria-hidden="true"><defs><clipPath id="${u}-mc"><path d="M5.5 6h17l-2.3 20q-.5 2.5-3.2 2.5h-6q-2.7 0-3.2-2.5Z"/></clipPath></defs><path d="M3 4h22l-3 25q-.6 2.5-3.5 2.5h-9q-2.9 0-3.5-2.5Z" fill="rgba(147,168,154,.16)" stroke="var(--bb)" stroke-width="1.3"/><g clip-path="url(#${u}-mc)"><g class="mini-liquid"><rect x="4" y="10" width="20" height="24" fill="#1A0B05"/><rect x="4" y="7" width="20" height="4.5" fill="#C88A4B"/></g></g><path d="M6.2 7l2 19" stroke="#fff" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round"/></svg>`;const T='__lt__';function makeCloner(fn){let tpl=null;return u=>{if(typeof document==='undefined')return null;if(!tpl){const e=document.createElement('template');e.innerHTML=fn(T);if(e.content?.cloneNode)tpl=e}
+if(!tpl)return null;const f=tpl.content.cloneNode(true);if(typeof f.querySelectorAll==='function'){f.querySelectorAll('[id]').forEach(n=>{if(n.id?.startsWith(T))n.id=u+n.id.slice(T.length)});for(const a of['fill','stroke','clip-path','filter'])f.querySelectorAll(`[${a}*="${T}"]`).forEach(n=>{const v=n.getAttribute(a);if(v)n.setAttribute(a,v.replaceAll(T,u))});}
+return f;};}
+const cloneIllustration=makeCloner(buildIllustration);const cloneMiniGlass=makeCloner(buildMiniGlass);let cachedNoiseBuffer=null;function getNoiseBuffer(ctx){if(cachedNoiseBuffer?.sampleRate===ctx.sampleRate)return cachedNoiseBuffer;const len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),out=buf.getChannelData(0);for(let i=0;i<len;i++)out[i]=Math.random()*2-1;return cachedNoiseBuffer=buf;}
+function createAudioEngine(){let ctx=null,gain=null,ns=null,osc=null,stopTimer=null,pend=null,active=false;const flush=()=>{if(stopTimer!==null){clearTimeout(stopTimer);stopTimer=null}
+if(pend){const[n,o]=pend;pend=null;try{n?.stop();n?.disconnect()}catch{}try{o?.stop();o?.disconnect()}catch{}}
+};function start(){if(active)return;flush();const AC=typeof globalThis!=='undefined'&&(globalThis.AudioContext||globalThis.webkitAudioContext);if(!AC)return;try{ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();const m=ctx.createGain();m.gain.setValueAtTime(1e-4,ctx.currentTime);m.gain.exponentialRampToValueAtTime(.032,ctx.currentTime+.35);m.connect(ctx.destination);gain=m;const n=ctx.createBufferSource();n.buffer=getNoiseBuffer(ctx);n.loop=true;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1150;bp.Q.value=.85;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;n.connect(bp);bp.connect(lp);lp.connect(m);n.start();ns=n;const o=ctx.createOscillator(),og=ctx.createGain();o.type='sine';o.frequency.value=98;og.gain.value=.14;o.connect(og);og.connect(m);o.start();osc=o;active=true;}catch{stop()}
+}
+function stop(){if(!active)return;active=false;flush();try{if(ctx&&gain){const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(Math.max(1e-4,gain.gain.value),t);gain.gain.exponentialRampToValueAtTime(1e-4,t+.18)}
+pend=[ns,osc];ns=osc=null;stopTimer=setTimeout(()=>{stopTimer=null;flush()},210);}catch{flush()}
+}
+function destroy(){stop();flush();if(ctx){try{ctx.close()}catch{}ctx=null}gain=null}
+return{start,stop,destroy};}
+const defaultLabels={brand:'Litha Espresso',tagline:'Made with respect',motto:'Parce que derrière chaque ligne de code se cache parfois une bonne tasse de café !',title:'Votre espresso se prépare',ready:'Votre café est prêt à être dégusté !',waiting:'Mouture et pré-infusion en cours…',pouring:'Extraction en cours…',finalizing:'Formation de la crema…',served:'Chargement terminé.',readyNote:'Prêt à déguster',dismiss:'Masquer l’animation',continue:'Déguster',progress:'Progression du chargement',dockRegion:'Progression du chargement Litha',minimize:'En arrière-plan',restore:'Afficher',dismissReceipt:'Fermer',soundOn:'Désactiver le son d’extraction',soundOff:'Activer le son d’extraction',};const DRINKS=['espresso','lungo','cappuccino'];const sa=(el,k,v)=>el.setAttribute(k,v);const st=(el,t)=>{if (el.textContent!==t) el.textContent=t;};function abortErr(msg='The operation was aborted.') {if (typeof DOMException==='function') return new DOMException(msg,'AbortError');const e=new Error(msg);e.name='AbortError';return e;}
+function getDeepActiveElement(doc=typeof document!=='undefined'?document:null) {let el=doc?.activeElement??null;while (el?.shadowRoot?.activeElement) el=el.shadowRoot.activeElement;return el;}
+async function runAbortable(op,cfg,onUp,h) {const o=typeof cfg==='object'&&cfg!==null?cfg:{initialPercent:cfg};const ext=o.signal;if (ext?.aborted) throw ext.reason??abortErr();h?.s?.(o.initialPercent??null);const c=new AbortController();h?.c?.(c);let rej;const ap=ext?new Promise((_,r)=>{rej=r;}):null;const onA=()=>{const r=ext.reason??abortErr();if (!c.signal.aborted) c.abort(r);h?.a?.();rej?.(r);};ext?.addEventListener('abort',onA,{once:true});try {const p=Promise.resolve().then(()=>(typeof op==='function'?op(onUp,c.signal):op));p.catch(()=>{});const res=ap?await Promise.race([p,ap]):await p;h?.ok?.(c);return res;} catch (e) {h?.err?.(c);throw e;} finally {ext?.removeEventListener('abort',onA);h?.end?.(c);}
+}
+function resolveTheme(t) {if (t==='dark'||t==='light') return t;return typeof globalThis!=='undefined'&&typeof globalThis.matchMedia==='function'&&globalThis.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function createLithaLoader(options={}) {if (typeof document==='undefined') {const n=()=>{};return {show:n,setProgress:n,complete:n,hide:n,destroy:n,setTheme:n,setBeverage:n,setReducedMotion:n,async track(op,cfg=null) {const r=await runAbortable(op,cfg,n);options.onComplete?.();return r;},};}
+const uid=nextUid('litha');const L={...defaultLabels,...options.labels};const hasCus=Array.isArray(options.ecoTips)&&options.ecoTips.length>0;const eco=hasCus?options.ecoTips:L.motto?[{icon:'cup',text:L.motto},...DEFAULT_ECO_TIPS]:DEFAULT_ECO_TIPS;const showEco=options.showEcoTips!==false;const adaptive=options.presentation==='adaptive';const closeDelay=Number.isFinite(options.closeDelay)?Math.max(0,options.closeDelay):1250;const showDelay=Number.isFinite(options.showDelay)?Math.max(0,options.showDelay):120;const onComplete=typeof options.onComplete==='function'?options.onComplete:null;const onDismiss=typeof options.onDismiss==='function'?options.onDismiss:null;const onHide=typeof options._onHide==='function'?options._onHide:null;let thm=options.theme??'light';let bev=DRINKS.includes(options.beverage)?options.beverage:'espresso';let snd=options.sound===true;let rm=options.reducedMotion===true;const host=document.createElement('div');const mount=options.mount??document.body;const root=host.attachShadow({mode:'open'});applyStyles(root,options.nonce);const sFrag=cloneIllustration(uid);const dlg=document.createElement('dialog');dlg.className='panel';sa(dlg,'aria-labelledby',`${uid}-title`);sa(dlg,'aria-describedby',`${uid}-status`);dlg.innerHTML=`<div class="top"><div class="brand-lockup"><span class="brand-dot" aria-hidden="true"></span><div class="brand-copy"><b class="top-brand"></b><span class="top-tagline"></span></div></div><div class="top-actions"><button class="icon-btn sound-btn" type="button" aria-pressed="false"></button><button class="dismiss-btn" type="button" autofocus></button></div></div>${sFrag?'<div class="scene-mount"></div>':buildIllustration(uid)}<div class="status"><div class="line"><h2 id="${uid}-title"></h2><span class="value" aria-hidden="true"></span></div><div class="progress-wrap" data-unknown="false"><progress class="progress-native" max="100"></progress><div class="progress-fill"></div></div><p id="${uid}-status" class="label" role="status" aria-live="polite" aria-atomic="true"></p><div class="footer-slot"><div class="eco-bar" aria-live="off"><span class="eco-icon-slot"></span><p class="eco-text"></p></div><div class="action-wrap"><p class="ready-note"></p><button class="action" type="button"></button></div></div></div>`;if (sFrag) dlg.querySelector('.scene-mount')?.replaceWith(sFrag);const mFrag=adaptive?cloneMiniGlass(uid):null;const dock=document.createElement('div');dock.className='dock';sa(dock,'role','region');sa(dock,'aria-label',L.dockRegion);dock.dataset.open='false';dock.inert=true;sa(dock,'inert','');dock.innerHTML=`${mFrag?'<span class="mini-mount"></span>':buildMiniGlass(uid)}<div class="dock-copy"><span class="dock-title"></span><span class="dock-label"></span></div><button type="button"></button>`;if (mFrag) dock.querySelector('.mini-mount')?.replaceWith(mFrag);const ann=document.createElement('span');ann.className='announcement';sa(ann,'role','status');sa(ann,'aria-live','polite');root.append(dlg);if (adaptive) root.append(dock,ann);if (options.accent) host.style.setProperty('--litha-accent',options.accent);if (options.paper) host.style.setProperty('--litha-paper',options.paper);const q=(s,b=root)=>b.querySelector(s);const sc=q('.scene'),cf=q('.crema-fill'),ttl=q('h2'),pw=q('.progress-wrap'),pr=q('.progress-native'),vl=q('.value'),sts=q('.label'),sb=q('.sound-btn'),dm=q('.dismiss-btn'),eb=q('.eco-bar'),eis=q('.eco-icon-slot'),et=q('.eco-text'),aw=q('.action-wrap'),rn=q('.ready-note'),act=q('.action'),dt=q('.dock-title',dock),dl=q('.dock-label',dock),db=q('button',dock);const audio=createAudioEngine();let state='idle',pct=null,opener,dockOpen=false,openT,closeT,ecoT=null,ecoSwapT=null,ecoI=0,gen=0,actCtrl=null,mq,mqFn,paused=false;q('.top-brand').textContent=L.brand;q('.top-tagline').textContent=L.tagline;act.textContent=L.continue;rn.textContent=L.readyNote;sa(pr,'aria-label',L.progress);if (adaptive) dm.textContent=L.minimize;else {dm.classList.add('is-icon');dm.textContent='×';sa(dm,'aria-label',L.dismiss);}
+const applyTheme=()=>sa(host,'data-theme',resolveTheme(thm));function syncThemeListener() {if (mq&&mqFn) {mq.removeEventListener?.('change',mqFn);mq=mqFn=undefined;}
+if (thm==='auto'&&typeof globalThis!=='undefined'&&typeof globalThis.matchMedia==='function') {mq=globalThis.matchMedia('(prefers-color-scheme: dark)');mqFn=()=>applyTheme();mq.addEventListener?.('change',mqFn);}
+}
+const applyBev=()=>{sc.dataset.beverage=bev;cf?.setAttribute('fill',bev==='cappuccino'?`url(#${uid}-foam)`:`url(#${uid}-crema)`);};const applyRm=()=>{if (rm) sa(host,'data-reduced-motion','true');else host.removeAttribute('data-reduced-motion');};const renderSnd=()=>{sa(sb,'aria-pressed',String(snd));sa(sb,'aria-label',snd?L.soundOn:L.soundOff);sb.innerHTML=snd?SOUND_ICON_ON:SOUND_ICON_OFF;};const setDock=(v)=>{dockOpen=Boolean(v);dock.dataset.open=dockOpen?'true':'false';dock.inert=!dockOpen;if (dockOpen) dock.removeAttribute('inert');else sa(dock,'inert','');};const renderEco=()=>{if (!showEco||!eco.length) return;const t=eco[ecoI%eco.length];eis.innerHTML=ECO_ICONS[t.icon&&ECO_ICONS[t.icon]?t.icon:'leaf'];et.textContent=t.text;};const stopEco=()=>{clearInterval(ecoT);clearTimeout(ecoSwapT);ecoT=ecoSwapT=null;et.style.opacity=eis.style.opacity='1';};const startEco=()=>{stopEco();if (!showEco||eco.length<=1) return;ecoT=setInterval(()=>{clearTimeout(ecoSwapT);et.style.opacity=eis.style.opacity='0';ecoSwapT=setTimeout(()=>{ecoSwapT=null;if (state!=='running') return;ecoI=(ecoI+1)%eco.length;renderEco();et.style.opacity=eis.style.opacity='1';},180);},3400);};applyTheme();syncThemeListener();applyBev();applyRm();renderSnd();renderEco();const onVis=()=>{if (typeof document==='undefined') return;if (document.hidden) {paused=true;sa(host,'data-paused','true');audio.stop();}
+else if (paused) {paused=false;host.removeAttribute('data-paused');if (snd&&state==='running'&&(dlg.open||dockOpen)) audio.start();}
+};document.addEventListener?.('visibilitychange',onVis);sb.addEventListener('click',()=>{snd=!snd;renderSnd();if (snd&&state==='running'&&!document.hidden) audio.start();else audio.stop();});dm.addEventListener('click',dismissDlg);act.addEventListener('click',()=>hideInt('action'));dlg.addEventListener('cancel',(e)=>{e.preventDefault();dismissDlg();});db.addEventListener('click',()=>{if (state==='ready') hideInt('action');else if (state==='running') {setDock(false);dlg.showModal();render();}});mount.append(host);function render() {const rdy=state==='ready',unk=pct===null,hd=rdy?L.ready:L.title;const dp=unk?'···':`${Math.round(pct)} %`,ratio=unk?0.18:pct/100;if (dockOpen) {dock.dataset.state=state;dock.dataset.unknown=String(unk);dock.style.setProperty('--p',String(ratio));st(dt,hd);st(dl,rdy?L.served:unk?L.pouring:dp);st(db,rdy?L.dismissReceipt:L.restore);return;}
+sc.dataset.state=state;sc.dataset.unknown=String(unk);sc.dataset.phase=!unk&&pct<=15?'grind':'pour';sc.style.setProperty('--p',String(ratio));pw.dataset.unknown=String(unk);pw.style.setProperty('--p',String(unk?0:pct/100));st(ttl,hd);st(vl,dp);if (unk) pr.removeAttribute('value');else pr.value=pct;st(sts,rdy?L.served:unk||pct<20?L.waiting:pct<78?L.pouring:L.finalizing);aw.classList.toggle('is-visible',rdy);act.tabIndex=rdy?0:-1;eb.classList.toggle('is-hidden',rdy||!showEco);}
+function show(init=null) {if (state==='destroyed') throw new Error('This Litha loader has been destroyed.');hideInt('reset',true);state='running';ecoI=0;renderEco();setProgress(init);startEco();const open=()=>{if (state!=='running') return;opener=getDeepActiveElement();dlg.showModal();render();if (document.hidden) {paused=true;sa(host,'data-paused','true');} else if (snd) audio.start();};if (showDelay===0) open();else openT=setTimeout(open,showDelay);}
+function setProgress(next) {if (state!=='running') return;if (next!==null&&!Number.isFinite(next)) throw new TypeError('Progress must be a finite number or null.');pct=next===null?null:Math.min(adaptive?99:100,Math.max(0,next));render();}
+function complete() {if (state!=='running') return;audio.stop();stopEco();actCtrl=null;if (!dlg.open&&!dockOpen) {hideInt('complete-fast',true);onComplete?.();onHide?.('complete-fast');return;}
+pct=100;state='ready';if (adaptive) {closeDlg();setDock(true);ann.textContent=L.ready;}
+render();onComplete?.();if (options.autoClose!==false) closeT=setTimeout(()=>hideInt('auto-close'),closeDelay);}
+function hideInt(reason='programmatic',silent=false) {clearTimeout(openT);clearTimeout(closeT);stopEco();audio.stop();const was=state==='running'||state==='ready',c=actCtrl;actCtrl=null;if (c&&!c.signal.aborted) c.abort(abortErr(`Litha loader closed (${reason}).`));gen++;if (state!=='destroyed') state='idle';closeDlg();if ((root.activeElement===db||getDeepActiveElement()===db)&&opener?.isConnected&&typeof opener.focus==='function') opener.focus({preventScroll:true});setDock(false);ann.textContent='';opener=undefined;if (!silent&&was) {if (reason==='dismiss'||reason==='action') onDismiss?.({reason});onHide?.(reason);}
+}
+function closeDlg() {if (!dlg.open) return;dlg.close();if (opener?.isConnected&&typeof opener.focus==='function') opener.focus({preventScroll:true});}
+function dismissDlg() {if (!adaptive||state!=='running') {hideInt('dismiss');return;}
+closeDlg();setDock(true);render();}
+function track(op,cfg=null) {let tk;return runAbortable(op,cfg,(x)=>{if (tk===gen) setProgress(x);},{s(i) {show(i);tk=gen;},c(x) {actCtrl=x;},a() {if (tk===gen) hideInt('abort');},ok(x) {if (tk===gen) {if (actCtrl===x) actCtrl=null;complete();}},err(x) {if (tk===gen) {if (actCtrl===x) actCtrl=null;hideInt('error');}},end(x) {if (actCtrl===x) actCtrl=null;},});}
+function destroy() {hideInt('destroy',true);audio.destroy();document.removeEventListener?.('visibilitychange',onVis);thm='light';syncThemeListener();state='destroyed';host.remove();}
+return {show,setProgress,complete,hide:()=>hideInt('programmatic'),track,destroy,setTheme(t) {thm=t;applyTheme();syncThemeListener();},setBeverage(b) {if (DRINKS.includes(b)) {bev=b;applyBev();}},setReducedMotion(f) {rm=Boolean(f);applyRm();},};}
+function createCoffeePreview(options={}){if(typeof document==='undefined')return{update(){}};const uid=nextUid('litha-prev'),el=document.createElement('div');el.setAttribute('data-litha-preview','');el.setAttribute('data-theme',resolveTheme(options.theme??'light'));if(options.reducedMotion)el.setAttribute('data-reduced-motion','true');const root=el.attachShadow({mode:'open'});applyStyles(root,options.nonce);const frag=cloneIllustration(uid);if(frag)root.append(frag);else{const t=document.createElement('template');t.innerHTML=buildIllustration(uid);root.append(t.content??t)}
+const sc=root.querySelector('.scene'),cf=root.querySelector('.crema-fill');function update({level=.78,state='preview',beverage='espresso',unknown=false,theme,reducedMotion}={}){if(theme)el.setAttribute('data-theme',resolveTheme(theme));if(typeof reducedMotion==='boolean'){if(reducedMotion)el.setAttribute('data-reduced-motion','true');else el.removeAttribute('data-reduced-motion')}
+const c=Math.min(1,Math.max(0,Number.isFinite(level)?level:.78));sc.dataset.state=state;sc.dataset.unknown=String(Boolean(unknown));sc.dataset.beverage=['espresso','lungo','cappuccino'].includes(beverage)?beverage:'espresso';sc.dataset.phase=!unknown&&c<=.15?'grind':'pour';sc.style.setProperty('--p',String(c));cf?.setAttribute('fill',sc.dataset.beverage==='cappuccino'?`url(#${uid}-foam)`:`url(#${uid}-crema)`);}
+update(options);el.update=update;return el;}
+const BaseEl=typeof HTMLElement!=='undefined'?HTMLElement:class{};const REINIT=['presentation','show-eco-tips','auto-close','show-delay','close-delay'];class LithaCoffeeLoaderElement extends BaseEl{static get observedAttributes(){return['open','progress','theme','beverage',...REINIT,'sound']}
+constructor(){super();this._loader=null;this._isOpen=false;this._completed=false;this._syncingClose=false}
+get open(){return this.hasAttribute('open')}
+set open(v){if(v)this.setAttribute('open','');else this.removeAttribute('open')}
+get progress(){const r=this.getAttribute('progress');if(r===null||r==='')return null;const n=Number(r);return Number.isFinite(n)?n:null}
+set progress(v){if(v===null||v===undefined||v==='')this.removeAttribute('progress');else this.setAttribute('progress',String(v))}
+get theme(){return this.getAttribute('theme')||'light'}
+set theme(v){if(v===null||v===undefined)this.removeAttribute('theme');else this.setAttribute('theme',String(v))}
+get beverage(){return this.getAttribute('beverage')||'espresso'}
+set beverage(v){if(v===null||v===undefined)this.removeAttribute('beverage');else this.setAttribute('beverage',String(v))}
+connectedCallback(){this._init();this._sync('open')}
+disconnectedCallback(){this._isOpen=this._completed=false;this._loader?.destroy();this._loader=null}
+attributeChangedCallback(n,o,v){if(o===v||!this._loader||(n==='open'&&this._syncingClose))return;if(REINIT.includes(n)||(n==='sound'&&!this._isOpen)){this._loader.destroy();this._isOpen=this._completed=false;this._init();this._sync('open');return}
+this._sync(n);}
+_emit(t,d){this.dispatchEvent(new CustomEvent(t,d!==undefined?{detail:d,bubbles:true}:{bubbles:true}))}
+_init(){const sd=Number(this.getAttribute('show-delay')),cd=Number(this.getAttribute('close-delay'));this._loader=createLithaLoader({theme:this.theme,beverage:this.beverage,presentation:this.getAttribute('presentation')==='adaptive'?'adaptive':'modal',showEcoTips:this.getAttribute('show-eco-tips')!=='false',sound:this.hasAttribute('sound')&&this.getAttribute('sound')!=='false',autoClose:this.getAttribute('auto-close')!=='false',showDelay:Number.isFinite(sd)&&this.hasAttribute('show-delay')?sd:0,closeDelay:Number.isFinite(cd)&&this.hasAttribute('close-delay')?cd:1250,_onHide:()=>{if(!this._isOpen)return;this._isOpen=this._completed=false;if(this.hasAttribute('open')){this._syncingClose=true;try{this.removeAttribute('open')}finally{this._syncingClose=false}}
+this._emit('litha-close');},});}
+_sync(ch){if(!this._loader)return;if(!ch||ch==='theme'||ch==='open')this._loader.setTheme(this.theme);if(!ch||ch==='beverage'||ch==='open')this._loader.setBeverage(this.beverage);const want=this.hasAttribute('open'),p=this.progress;if(!want){if(this._isOpen){this._isOpen=this._completed=false;this._loader.hide();this._emit('litha-close')}return}
+if(!this._isOpen){this._isOpen=true;this._completed=false;this._loader.show(p);this._emit('litha-open');if(p!==null)this._emit('litha-progress',{progress:p});}else if(ch==='progress'&&!this._completed){this._loader.setProgress(p);this._emit('litha-progress',{progress:p});}
+if(p!==null&&p>=100&&!this._completed){this._completed=true;this._loader.complete();this._emit('litha-ready')}
+}
+track(op,cfg=null){if(!this._loader)this._init();return this._loader.track(op,cfg)}
+}
+function defineLithaLoader(tag='litha-coffee-loader'){if(typeof customElements!=='undefined'&&!customElements.get(tag))customElements.define(tag,LithaCoffeeLoaderElement);}
+
+
+    defineLithaLoader();
+
+    const state = {
+      theme: 'light',
+      beverage: 'espresso',
+      presentation: 'modal',
+      showEcoTips: true,
+      sound: false,
+      reducedMotion: false,
+      manualLevel: 78,
+    };
+
+    // Live Preview
+    const previewMount = document.getElementById('live-preview-mount');
+    const previewPctLabel = document.getElementById('preview-pct-label');
+    const previewEl = createCoffeePreview({
+      level: state.manualLevel / 100,
+      state: 'running',
+      beverage: state.beverage,
+      theme: state.theme,
+    });
+    previewMount.append(previewEl);
+
+    let activeLoader = null;
+    let activeAbortController = null;
+
+    function getLoader(overrides = {}) {
+      activeLoader?.destroy();
+      activeLoader = createLithaLoader({
+        theme: state.theme,
+        beverage: state.beverage,
+        presentation: state.presentation,
+        showEcoTips: state.showEcoTips,
+        sound: state.sound,
+        reducedMotion: state.reducedMotion,
+        ...overrides,
+      });
+      return activeLoader;
+    }
+
+    function syncPreview(previewState = 'running') {
+      const level = state.manualLevel / 100;
+      previewEl.update({
+        level,
+        state: state.manualLevel >= 100 ? 'ready' : previewState,
+        beverage: state.beverage,
+        theme: state.theme,
+        reducedMotion: state.reducedMotion,
+      });
+      previewPctLabel.textContent = `${state.manualLevel} %`;
+    }
+
+    // ReadableStream local mock generator with AbortSignal support
+    function createMockCoffeeStream({ totalBytes = 64000, chunkSize = 4000, intervalMs = 190, failAt = null, signal = null }) {
+      let sent = 0;
+      return new ReadableStream({
+        async pull(controller) {
+          if (signal?.aborted) {
+            controller.error(signal.reason ?? new Error('Flux annulé via AbortSignal'));
+            return;
+          }
+          await new Promise((resolve, reject) => {
+            const timer = setTimeout(resolve, intervalMs);
+            signal?.addEventListener('abort', () => {
+              clearTimeout(timer);
+              reject(signal.reason ?? new Error('Flux annulé via AbortSignal'));
+            }, { once: true });
+          });
+          if (failAt !== null && sent >= failAt) {
+            controller.error(new Error('Flux interrompu à mi-extraction (erreur simulée)'));
+            return;
+          }
+          const remaining = totalBytes - sent;
+          if (remaining <= 0) {
+            controller.close();
+            return;
+          }
+          const size = Math.min(chunkSize, remaining);
+          sent += size;
+          controller.enqueue(new Uint8Array(size));
+        },
+      });
+    }
+
+    const receipt = document.getElementById('stream-receipt');
+
+    async function runStreamScenario(kind) {
+      const t0 = performance.now();
+      activeAbortController?.abort(new Error('Remplacé par un nouveau scénario'));
+      activeAbortController = new AbortController();
+      const loader = getLoader({ autoClose: kind !== 'jury', closeDelay: 1600 });
+
+      try {
+        if (kind === 'known' || kind === 'jury') {
+          const totalBytes = kind === 'jury' ? 72000 : 64000;
+          let received = 0;
+          await loader.track(async (update, signal) => {
+            const stream = createMockCoffeeStream({
+              totalBytes,
+              chunkSize: 4000,
+              intervalMs: kind === 'jury' ? 240 : 185,
+              signal,
+            });
+            const reader = stream.getReader();
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              received += value.byteLength;
+              update((100 * received) / totalBytes);
+            }
+          }, { initialPercent: 0, signal: activeAbortController.signal });
+          const ms = Math.round(performance.now() - t0);
+          receipt.textContent = `Reçu : ${(received / 1000).toFixed(1)} Ko lus via ReadableStream en ${ms} ms (progression mesurée).`;
+        } else if (kind === 'unknown') {
+          let received = 0;
+          await loader.track(async (_update, signal) => {
+            const stream = createMockCoffeeStream({ totalBytes: 36000, chunkSize: 6000, intervalMs: 380, signal });
+            const reader = stream.getReader();
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              received += value.byteLength;
+            }
+          }, { initialPercent: null, signal: activeAbortController.signal });
+          const ms = Math.round(performance.now() - t0);
+          receipt.textContent = `Reçu : ${(received / 1000).toFixed(1)} Ko lus en ${ms} ms (durée inconnue — mode gouttes sans pourcentage inventé).`;
+        } else if (kind === 'instant') {
+          await loader.track(async () => {
+            await new Promise((r) => setTimeout(r, 35));
+            return { cached: true };
+          }, 0);
+          const ms = Math.round(performance.now() - t0);
+          receipt.textContent = `Reçu : lecture mémoire terminée en ${ms} ms (< showDelay 120 ms) — aucun flash de modale.`;
+        } else if (kind === 'error') {
+          await loader.track(async (update, signal) => {
+            const stream = createMockCoffeeStream({ totalBytes: 64000, chunkSize: 8000, intervalMs: 260, failAt: 24000, signal });
+            const reader = stream.getReader();
+            let received = 0;
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              received += value.byteLength;
+              update((100 * received) / 64000);
+            }
+          }, 0);
+        } else if (kind === 'abort') {
+          const timeoutController = new AbortController();
+          activeAbortController = timeoutController;
+          const timer = setTimeout(() => timeoutController.abort(new Error('Délai AbortSignal expiré (1,5 s)')), 1500);
+          try {
+            await loader.track(async (update, signal) => {
+              const stream = createMockCoffeeStream({ totalBytes: 96000, chunkSize: 4000, intervalMs: 220, signal });
+              const reader = stream.getReader();
+              let received = 0;
+              for (;;) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                received += value.byteLength;
+                update((100 * received) / 96000);
+              }
+            }, { initialPercent: 0, signal: timeoutController.signal });
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+      } catch (err) {
+        const ms = Math.round(performance.now() - t0);
+        receipt.textContent = `Signal / Erreur intercepté après ${ms} ms : ${err?.message || String(err)} (modale fermée proprement).`;
+      } finally {
+        activeAbortController = null;
+      }
+    }
+
+    // Bind stream controls
+    document.getElementById('btn-quick-demo').addEventListener('click', () => runStreamScenario('known'));
+    document.getElementById('sc-known').addEventListener('click', () => runStreamScenario('known'));
+    document.getElementById('sc-unknown').addEventListener('click', () => runStreamScenario('unknown'));
+    document.getElementById('sc-instant').addEventListener('click', () => runStreamScenario('instant'));
+    document.getElementById('sc-error').addEventListener('click', () => runStreamScenario('error'));
+    document.getElementById('sc-abort').addEventListener('click', () => runStreamScenario('abort'));
+    document.getElementById('sc-cancel-active').addEventListener('click', () => {
+      if (activeAbortController) {
+        activeAbortController.abort(new Error('Annulation manuelle via AbortController'));
+      } else {
+        receipt.textContent = 'Aucun flux actif à annuler — lancez un scénario puis cliquez ici.';
+      }
+    });
+
+    document.getElementById('btn-jury-15s').addEventListener('click', () => {
+      state.presentation = 'adaptive';
+      document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === 'adaptive')));
+      runStreamScenario('jury');
+    });
+
+    // Live Web Component bench
+    const liveWc = document.getElementById('live-wc');
+    const wcReceipt = document.getElementById('wc-receipt');
+    let wcTimer = null;
+
+    document.getElementById('btn-wc-demo').addEventListener('click', () => {
+      clearInterval(wcTimer);
+      const counts = { open: 0, progress: 0, ready: 0, close: 0 };
+      const log = () => {
+        wcReceipt.textContent = `Événements <litha-coffee-loader> : litha-open = ${counts.open} · litha-progress = ${counts.progress} · litha-ready = ${counts.ready} · litha-close = ${counts.close}`;
+      };
+
+      const onOpen = () => { counts.open++; log(); };
+      const onProgress = () => { counts.progress++; log(); };
+      const onReady = () => { counts.ready++; log(); };
+      const onClose = () => {
+        counts.close++;
+        log();
+        liveWc.removeEventListener('litha-open', onOpen);
+        liveWc.removeEventListener('litha-progress', onProgress);
+        liveWc.removeEventListener('litha-ready', onReady);
+        liveWc.removeEventListener('litha-close', onClose);
+      };
+
+      liveWc.addEventListener('litha-open', onOpen);
+      liveWc.addEventListener('litha-progress', onProgress);
+      liveWc.addEventListener('litha-ready', onReady);
+      liveWc.addEventListener('litha-close', onClose);
+
+      liveWc.theme = state.theme;
+      liveWc.beverage = state.beverage;
+      liveWc.progress = 10;
+      liveWc.open = true;
+
+      const steps = [40, 75, 100];
+      let i = 0;
+      wcTimer = setInterval(() => {
+        if (i >= steps.length) {
+          clearInterval(wcTimer);
+          return;
+        }
+        liveWc.progress = steps[i++];
+      }, 420);
+    });
+
+    // Manual slider & toggles
+    const slider = document.getElementById('manual-slider');
+    const sliderReadout = document.getElementById('slider-readout');
+    slider.addEventListener('input', () => {
+      state.manualLevel = Number(slider.value);
+      sliderReadout.textContent = `${state.manualLevel} %`;
+      syncPreview('running');
+    });
+
+    document.getElementById('btn-open-manual').addEventListener('click', () => {
+      const loader = getLoader({ showDelay: 0, autoClose: false });
+      loader.show(state.manualLevel);
+      if (state.manualLevel >= 100) loader.complete();
+    });
+
+    document.getElementById('btn-mark-ready').addEventListener('click', () => {
+      state.manualLevel = 100;
+      slider.value = '100';
+      sliderReadout.textContent = '100 %';
+      syncPreview('ready');
+      const loader = getLoader({ showDelay: 0, autoClose: false });
+      loader.show(95);
+      setTimeout(() => loader.complete(), 380);
+    });
+
+    document.querySelectorAll('[data-drink]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.beverage = btn.dataset.drink;
+        document.querySelectorAll('[data-drink]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        syncPreview();
+      });
+    });
+
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.presentation = btn.dataset.mode;
+        document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    const bindToggle = (id, key, onChange) => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', () => {
+        state[key] = !state[key];
+        el.setAttribute('aria-pressed', String(state[key]));
+        onChange?.();
+      });
+    };
+
+    bindToggle('toggle-eco', 'showEcoTips');
+    bindToggle('toggle-sound', 'sound');
+    bindToggle('toggle-rm', 'reducedMotion', () => syncPreview());
+
+    const themeBtn = document.getElementById('header-theme-btn');
+    themeBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      themeBtn.setAttribute('aria-pressed', String(state.theme === 'dark'));
+      themeBtn.textContent = state.theme === 'dark' ? 'Mode clair' : 'Mode sombre';
+      syncPreview();
+    });
+
+    // Routing (#/ vs #/defis or /defis)
+    const viewCounter = document.getElementById('view-counter');
+    const viewDefis = document.getElementById('view-defis');
+    const tabCounter = document.getElementById('tab-counter');
+    const tabDefis = document.getElementById('tab-defis');
+
+    function syncRoute() {
+      const isDefis = location.hash !== '#/' && (location.hash.includes('/defis') || location.pathname.includes('/defis'));
+      viewCounter.hidden = isDefis;
+      viewDefis.hidden = !isDefis;
+      if (isDefis) {
+        tabDefis.setAttribute('aria-current', 'page');
+        tabCounter.removeAttribute('aria-current');
+      } else {
+        tabCounter.setAttribute('aria-current', 'page');
+        tabDefis.removeAttribute('aria-current');
+      }
+    }
+
+    document.getElementById('btn-jury-jump').addEventListener('click', () => { location.hash = '#/defis'; });
+    window.addEventListener('hashchange', syncRoute);
+    syncRoute();
+
+    // Copy snippet button
+    const copyBtn = document.getElementById('copy-snippet-btn');
+    copyBtn.addEventListener('click', async () => {
+      const text = document.getElementById('snippet-code').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copié !';
+        setTimeout(() => { copyBtn.textContent = "Copier l'extrait"; }, 1800);
+      } catch {
+        copyBtn.textContent = 'Sélectionnez le texte';
+      }
+    });
+  
+})();
+</script>
+</body>
+</html>

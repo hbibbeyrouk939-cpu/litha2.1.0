@@ -1,0 +1,76 @@
+{
+  "name": "litha-coffee-loading",
+  "version": "2.1.0",
+  "description": "Accessible, zero-dependency, GPU-animated espresso loading modal & Web Component crafted for Litha Espresso Chartres (Nuit de l'Info 2026).",
+  "type": "module",
+  "main": "./dist/litha.js",
+  "types": "./dist/litha.d.ts",
+  "sideEffects": [
+    "./dist/element.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/litha.d.ts",
+      "import": "./dist/litha.js",
+      "default": "./dist/litha.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js",
+      "default": "./dist/element.js"
+    }
+  },
+  "files": [
+    "dist/litha.js",
+    "dist/litha.js.map",
+    "dist/litha.d.ts",
+    "dist/element.js",
+    "dist/element.js.map",
+    "dist/element.d.ts",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "loader",
+    "progress",
+    "coffee",
+    "espresso",
+    "litha",
+    "litha-espresso",
+    "dialog",
+    "modal",
+    "web-component",
+    "wcag",
+    "accessible",
+    "zero-dependency",
+    "nuit-de-l-info"
+  ],
+  "author": "Litha Coffee Loading Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hbibbeyrouk939-cpu/litha.git"
+  },
+  "homepage": "https://litha-pi.vercel.app/",
+  "bugs": {
+    "url": "https://github.com/hbibbeyrouk939-cpu/litha/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "test:e2e": "playwright test",
+    "pack:check": "npm pack --dry-run",
+    "pack": "npm pack",
+    "prepublishOnly": "npm run build && npm test && npm run test:treeshake",
+    "test:treeshake": "node test/treeshake-check.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.50.0",
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
