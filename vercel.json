@@ -1,19 +1,7 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": ".",
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/defis",
-      "destination": "/defis/index.html"
-    },
-    {
-      "source": "/defis/",
-      "destination": "/defis/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/dist/(.*)",
