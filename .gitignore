@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Pack tarballs & npm logs
+*.tgz
+npm-debug.log*
+pnpm-debug.log*
+
+# Test & Playwright artifacts
+playwright-report/
+test-results/
+blob-report/
+coverage/
+
+# Environment & platform files
+.vercel
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
