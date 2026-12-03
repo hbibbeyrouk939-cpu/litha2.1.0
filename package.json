@@ -1,5 +1,5 @@
 {
-  "name": "litha-coffee-loading",
+  "name": "@hbib3/litha-coffee-loading",
   "version": "2.2.0",
   "description": "Accessible, zero-dependency, GPU-animated espresso loading modal & Web Component crafted for Litha Espresso Chartres (Nuit de l'Info 2026).",
   "type": "module",

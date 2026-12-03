@@ -10,10 +10,10 @@
 
 ## Poids vérifié du build (synchronisé automatiquement par `npm run build`)
 
-- `dist/litha.js` : **51 550 B brut** (**16.07 Ko gzip** · **14.41 Ko brotli**)
-- `dist/element.js` : **151 B brut** (**0.09 Ko gzip**)
+- `dist/litha.js` : **44 292 B brut** (**14.76 Ko gzip** · **13.07 Ko brotli**)
+- `dist/element.js` : **179 B brut** (**0.14 Ko gzip**)
 
-> **Format de module :** paquet **ESM pur** (`"type": "module"`, validé par `publint` et `@arethetypeswrong/cli`). Depuis un projet CommonJS, utilisez l'importation dynamique `const { createLithaLoader } = await import('litha-coffee-loading');`.
+> **Format de module :** paquet **ESM pur** (`"type": "module"`, validé par `publint` et `@arethetypeswrong/cli`). Depuis un projet CommonJS, utilisez l'importation dynamique `const { createLithaLoader } = await import('@hbib3/litha-coffee-loading');`.
 
 ## Points clés de la v2.2.0 (17 / 17 `Elements attendus`)
 
@@ -26,7 +26,7 @@
 ## Installation
 
 ```sh
-npm install litha-coffee-loading
+npm install @hbib3/litha-coffee-loading
 ```
 
 ## Intégration multi-frameworks (Vanilla JS, Web Component, React, Vue.js, Angular)
@@ -34,7 +34,7 @@ npm install litha-coffee-loading
 ### 1. Vanilla JS / `ReadableStream` + `AbortSignal`
 
 ```js
-import { createLithaLoader } from 'litha-coffee-loading';
+import { createLithaLoader } from '@hbib3/litha-coffee-loading';
 
 const coffee = createLithaLoader({
   theme: 'auto',             // 'light' | 'dark' | 'auto'
@@ -56,11 +56,11 @@ await coffee.track(
 );
 ```
 
-### 2. Web Component universel (`litha-coffee-loading/element`)
+### 2. Web Component universel (`@hbib3/litha-coffee-loading/element`)
 
 ```html
 <script type="module">
-  import 'litha-coffee-loading/element';
+  import '@hbib3/litha-coffee-loading/element';
 </script>
 
 <litha-coffee-loader
@@ -77,7 +77,7 @@ await coffee.track(
 
 ```tsx
 import { useEffect, useRef } from 'react';
-import { createLithaLoader, type LithaLoaderInstance } from 'litha-coffee-loading';
+import { createLithaLoader, type LithaLoaderInstance } from '@hbib3/litha-coffee-loading';
 
 export function CatalogueFetcher() {
   const loaderRef = useRef<LithaLoaderInstance | null>(null);
@@ -100,7 +100,7 @@ export function CatalogueFetcher() {
 ```vue
 <script setup>
 import { onMounted, onUnmounted } from 'vue';
-import { createLithaLoader } from 'litha-coffee-loading';
+import { createLithaLoader } from '@hbib3/litha-coffee-loading';
 
 let coffee;
 onMounted(() => {
@@ -123,7 +123,7 @@ const loadData = () =>
 
 ```ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import 'litha-coffee-loading/element';
+import '@hbib3/litha-coffee-loading/element';
 
 @Component({
   selector: 'app-coffee-demo',

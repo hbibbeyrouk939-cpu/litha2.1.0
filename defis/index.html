@@ -653,7 +653,7 @@
           <span>Recettes co-créées avec un Meilleur Ouvrier de France et cafés verts de Colombie importés à la voile.</span>
         </article>
         <article class="story-item">
-          <strong>Sobriété d'usage · <span data-bundle-gz>16.07 Ko</span></strong>
+          <strong>Sobriété d'usage · <span data-bundle-gz>14.76 Ko</span></strong>
           <span>0 dépendance, pause automatique onglet caché · agence Litha Espresso Chartres (Franck Radigois).</span>
         </article>
       </section>
@@ -775,7 +775,7 @@
         <div>
           <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:var(--accent);">LA NUIT DE L'INFO 2026 · 20ᵉ ÉDITION</p>
           <h1 style="margin:0;font-size:1.65rem;">Litha Coffee Loading – Faites couler le café, pas les performances !</h1>
-          <p style="margin:6px 0 0;color:var(--ink-muted);">Partenaire : <strong>Litha Espresso Chartres</strong> · Hub : Lycée Fulbert · Paquet npm : <code>litha-coffee-loading@2.2.0</code></p>
+          <p style="margin:6px 0 0;color:var(--ink-muted);">Partenaire : <strong>Litha Espresso Chartres</strong> · Hub : Lycée Fulbert · Paquet npm : <code>@hbib3/litha-coffee-loading@2.2.0</code></p>
         </div>
         <button id="btn-jury-15s" class="btn-primary" type="button">Lancer le test jury (15 s)</button>
       </div>
@@ -801,7 +801,7 @@
               <tbody>
                 <tr><td>Modale Litha, écoulement &amp; 0–100 % / indéterminé</td><td><code>&lt;dialog&gt;</code> Dark Inox, <em>Queue de Souris</em>, <code>ReadableStream</code> &amp; mode gouttes</td></tr>
                 <tr><td>Composant autonome, npm &amp; multi-frameworks</td><td><strong>0 dépendance</strong> (ESM + Web Component + <code>.d.ts</code> : Vanilla, React, Vue.js, Angular)</td></tr>
-                <tr><td>Poids &amp; sobriété ressources</td><td><strong id="bundle-size-cell" data-bundle-size>16.07 Ko gzip · 14.41 Ko brotli (50.3 Ko brut — SVG + CSS + Web Audio inclus)</strong> · <strong>0</strong> <code>feGaussianBlur</code> / <code>will-change</code> · pause onglet caché</td></tr>
+                <tr><td>Poids &amp; sobriété ressources</td><td><strong id="bundle-size-cell" data-bundle-size>14.76 Ko gzip · 13.07 Ko brotli (43.3 Ko brut — SVG + CSS + Web Audio inclus)</strong> · <strong>0</strong> <code>feGaussianBlur</code> / <code>will-change</code> · pause onglet caché</td></tr>
                 <tr><td>Boissons, effets visuels &amp; personnalisation</td><td>Espresso / Lungo / Cappuccino, vapeur soie, mousse, grains, couleurs &amp; titres custom</td></tr>
                 <tr><td>Messages humoristiques, RSE &amp; audio</td><td>Modes <code>mixed / fun / rse</code> (−70 % CO₂, Vincent Ballot MOF) + Web Audio <code>D5→G5</code> (muet par défaut)</td></tr>
                 <tr><td>Tests automatisés &amp; WCAG 2.2 AA</td><td><strong>12/12</strong> tests Node/SSR + <strong>5/5</strong> Playwright <code>axe-core</code> (375px &amp; 1440px) + <code>prefers-reduced-motion</code></td></tr>
@@ -809,7 +809,7 @@
             </table>
           </div>
           <div class="note-box">
-            <strong>Paquet npm &amp; mesures navigateur :</strong> <code>npm install litha-coffee-loading</code> (ESM pur, validé par <code>publint</code> et <code>attw</code>). Vérifiez les FPS et Core Web Vitals réels via <em>Chrome DevTools</em> et <code>npm run test:e2e</code>.
+            <strong>Paquet npm &amp; mesures navigateur :</strong> <code>npm install @hbib3/litha-coffee-loading</code> (ESM pur, validé par <code>publint</code> et <code>attw</code>). Vérifiez les FPS et Core Web Vitals réels via <em>Chrome DevTools</em> et <code>npm run test:e2e</code>.
           </div>
         </div>
       </div>
@@ -835,7 +835,7 @@
         <h2>Intégration rapide (copier-coller)</h2>
         <div class="code-box">
           <div class="code-header">
-            <span>Installation · <code>npm install litha-coffee-loading</code> (ESM &amp; Web Component)</span>
+            <span>Installation · <code>npm install @hbib3/litha-coffee-loading</code> (ESM &amp; Web Component)</span>
             <button id="copy-snippet-btn" class="copy-btn" type="button">Copier l'extrait</button>
           </div>
           <div class="fw-tabs" role="group" aria-label="Exemples d'intégration par framework">
@@ -845,10 +845,10 @@
             <button class="fw-btn" data-fw="vue" aria-pressed="false" type="button">Vue.js 3</button>
             <button class="fw-btn" data-fw="angular" aria-pressed="false" type="button">Angular</button>
           </div>
-          <pre id="snippet-code">npm install litha-coffee-loading
+          <pre id="snippet-code">npm install @hbib3/litha-coffee-loading
 
 // 1) API JS pure (tree-shakeable &amp; SSR-safe) avec AbortSignal
-import { createLithaLoader } from 'litha-coffee-loading';
+import { createLithaLoader } from '@hbib3/litha-coffee-loading';
 
 const coffee = createLithaLoader({
   theme: 'light',
@@ -866,7 +866,7 @@ await coffee.track(
 );
 
 // 2) Web Component auto-enregistré (préservé par sideEffects)
-import 'litha-coffee-loading/element';
+import '@hbib3/litha-coffee-loading/element';
 // &lt;litha-coffee-loader open progress="45" theme="light"&gt;&lt;/litha-coffee-loader&gt;</pre>
         </div>
       </div>
@@ -1260,9 +1260,9 @@ import 'litha-coffee-loading/element';
 
     // Multi-framework integration snippets in /defis (REQ-15)
     const FW_SNIPPETS = {
-      vanilla: `npm install litha-coffee-loading
+      vanilla: `npm install @hbib3/litha-coffee-loading
 
-import { createLithaLoader } from 'litha-coffee-loading';
+import { createLithaLoader } from '@hbib3/litha-coffee-loading';
 
 const coffee = createLithaLoader({
   theme: 'auto',
@@ -1279,11 +1279,11 @@ await coffee.track(
   },
   { initialPercent: 0, signal: AbortSignal.timeout(15000) }
 );`,
-      wc: `npm install litha-coffee-loading
+      wc: `npm install @hbib3/litha-coffee-loading
 
 <script type="module">
-  import 'litha-coffee-loading/element';
-</script>
+  import '@hbib3/litha-coffee-loading/element';
+<\/script>
 
 <litha-coffee-loader
   open
@@ -1293,10 +1293,10 @@ await coffee.track(
   message-mode="fun"
   presentation="adaptive">
 </litha-coffee-loader>`,
-      react: `npm install litha-coffee-loading
+      react: `npm install @hbib3/litha-coffee-loading
 
 import { useEffect, useRef } from 'react';
-import { createLithaLoader, type LithaLoaderInstance } from 'litha-coffee-loading';
+import { createLithaLoader, type LithaLoaderInstance } from '@hbib3/litha-coffee-loading';
 
 export function CoffeeAction() {
   const ref = useRef<LithaLoaderInstance | null>(null);
@@ -1306,23 +1306,23 @@ export function CoffeeAction() {
   }, []);
   return <button onClick={() => ref.current?.track(() => fetch('/api/data'), 0)}>Charger</button>;
 }`,
-      vue: `npm install litha-coffee-loading
+      vue: `npm install @hbib3/litha-coffee-loading
 
 <script setup>
 import { onMounted, onUnmounted } from 'vue';
-import { createLithaLoader } from 'litha-coffee-loading';
+import { createLithaLoader } from '@hbib3/litha-coffee-loading';
 
 let coffee;
 onMounted(() => { coffee = createLithaLoader({ theme: 'auto', beverage: 'lungo', messageMode: 'mixed' }); });
 onUnmounted(() => coffee?.destroy());
 const load = () => coffee.track((u, signal) => fetch('/api/data', { signal }).then(r => { u(100); return r.json(); }), 0);
-</script>
+<\/script>
 <template><button @click="load">Lancer un café</button></template>`,
-      angular: `npm install litha-coffee-loading
+      angular: `npm install @hbib3/litha-coffee-loading
 
 // app.component.ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import 'litha-coffee-loading/element';
+import '@hbib3/litha-coffee-loading/element';
 
 @Component({
   selector: 'app-root',
