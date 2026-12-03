@@ -17,21 +17,28 @@
       --accent-soft: rgba(11, 102, 58, 0.09);
       --border: #C6D3CA;
       --border-strong: #5B7566;
+      --hairline: rgba(26, 35, 30, 0.09);
+      --top-glint: rgba(255, 255, 255, 0.85);
+      --stage-glow: radial-gradient(420px circle at 50% 44%, rgba(200, 138, 59, 0.10), rgba(11, 102, 58, 0.05) 48%, transparent 72%);
       --sage: #93A89A;
       --walnut: #7C4A2D;
     }
 
     html[data-theme="dark"] {
-      --bg: #101C16;
+      --bg: #0C1511;
       --bg-alt: #16261E;
-      --surface: #14221B;
-      --ink: #EEF4F0;
-      --ink-muted: #B5C8BC;
+      --surface: #101C16;
+      --ink: #EEF3EF;
+      --ink-muted: #9BB0A3;
       --accent: #4ADE80;
-      --accent-ink: #0D1A14;
+      --accent-ink: #0A1610;
       --accent-soft: rgba(74, 222, 128, 0.12);
-      --border: #2A4035;
+      --border: #24382E;
       --border-strong: #688A77;
+      --hairline: rgba(255, 255, 255, 0.09);
+      --top-glint: rgba(255, 255, 255, 0.14);
+      --stage-glow: radial-gradient(360px circle at 50% 42%, rgba(74, 222, 128, 0.11), rgba(96, 165, 250, 0.07) 42%, transparent 72%),
+                    radial-gradient(240px circle at 50% 58%, rgba(229, 185, 115, 0.08), transparent 65%);
     }
 
     * { box-sizing: border-box; }
@@ -137,12 +144,16 @@
       justify-content: center;
       gap: 8px;
       text-decoration: none;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 120ms ease-out;
     }
 
     button:hover, .tab-link:hover {
       background: var(--accent-soft);
       border-color: var(--accent);
+    }
+
+    button:active, .tab-link:active {
+      transform: scale(0.97);
     }
 
     button:focus-visible, .tab-link:focus-visible, input:focus-visible, summary:focus-visible {
@@ -223,8 +234,9 @@
     }
 
     .preview-frame {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
+      background: var(--stage-glow), var(--surface);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 var(--top-glint), 0 18px 48px -24px rgba(0, 0, 0, 0.32);
       border-radius: 20px;
       padding: 14px;
     }
@@ -252,7 +264,8 @@
 
     .story-item {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 var(--top-glint);
       border-radius: 14px;
       padding: 16px 18px;
       display: flex;
@@ -279,7 +292,8 @@
     .dev-drawer {
       margin-top: 28px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 var(--top-glint);
       border-radius: 16px;
       overflow: hidden;
     }
@@ -606,7 +620,7 @@
           <span>Recettes co-créées avec un Meilleur Ouvrier de France et cafés verts de Colombie importés à la voile.</span>
         </article>
         <article class="story-item">
-          <strong>Sobriété d'usage · <span data-bundle-gz>13.19 Ko</span></strong>
+          <strong>Sobriété d'usage · <span data-bundle-gz>14.48 Ko</span></strong>
           <span>0 dépendance, pause automatique onglet caché · agence Litha Espresso Chartres (Franck Radigois).</span>
         </article>
       </section>
@@ -727,7 +741,7 @@
               </thead>
               <tbody>
                 <tr><td>Dépendances runtime</td><td><strong>0 dépendance</strong> (ESM + <code>.d.ts</code> + <code>./element</code>)</td></tr>
-                <tr><td>Poids <code>dist/litha.js</code></td><td><strong id="bundle-size-cell" data-bundle-size>13.19 Ko gzip · 11.67 Ko brotli (38.0 Ko brut — SVG + CSS + Web Audio inclus)</strong></td></tr>
+                <tr><td>Poids <code>dist/litha.js</code></td><td><strong id="bundle-size-cell" data-bundle-size>14.48 Ko gzip · 12.80 Ko brotli (42.6 Ko brut — SVG + CSS + Web Audio inclus)</strong></td></tr>
                 <tr><td>Tree Shaking &amp; SSR</td><td><code>"sideEffects": ["./dist/element.js"]</code> · <code>test/ssr.test.js</code> isolé</td></tr>
                 <tr><td>Hygiène GPU / CSS</td><td><strong>0</strong> <code>will-change</code>, <strong>0</strong> <code>background-position</code>, <strong>0</strong> <code>backdrop-filter</code>, <strong>0</strong> <code>feGaussianBlur</code></td></tr>
                 <tr><td>Contraste WCAG 2.2</td><td>Texte <strong>15.56:1</strong> / <strong>15.70:1</strong> · Pistes <strong>≥ 3.43:1</strong> · Cappuccino <strong>8.83:1</strong> · Cibles <strong>44×44 px</strong></td></tr>

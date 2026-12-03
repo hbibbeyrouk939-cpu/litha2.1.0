@@ -47,7 +47,7 @@ async function buildFallbackBundle() {
       code = code.replace(/^export\s+\{\s*createLithaLoader,\s*createCoffeePreview\s*\};\s*$/gm, '');
       code = code.replace(/^export\s+(?=(?:class|function)\b)/gm, '');
     }
-    chunks.push(code.trim());
+    chunks.push(code.replace(/^\s+/gm, "").replace(/\n+/g, "\n").trim());
   }
 
   const coreBody = chunks.join('\n');

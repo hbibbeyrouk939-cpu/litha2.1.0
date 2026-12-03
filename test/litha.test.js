@@ -145,7 +145,7 @@ function installDomShim() {
     };
   }
 
-  const audioStats = { contexts: [], startedSources: 0, stoppedSources: 0, closedContexts: 0 };
+  const audioStats = { contexts: [], startedSources: 0, stoppedSources: 0, closedContexts: 0, freqTargets: [], oscTypes: [], chimeFreqs: [] };
   globalThis.AudioContext = class MockAudioContext {
     constructor() {
       this.sampleRate = 44100;
@@ -163,7 +163,7 @@ function installDomShim() {
           exponentialRampToValueAtTime() {},
           cancelScheduledValues() {},
         },
-        connect() {},
+        connect(dest) { return dest; },
       };
     }
     createBuffer(ch, len, sr) {
@@ -181,17 +181,26 @@ function installDomShim() {
       };
     }
     createBiquadFilter() {
-      return { type: '', frequency: { value: 0 }, Q: { value: 0 }, connect() {} };
+      const mkParam = (name) => ({
+        value: 0,
+        setTargetAtTime(v) { this.value = v; audioStats.freqTargets.push({ name, v }); },
+        setValueAtTime(v) { this.value = v; },
+      });
+      return { type: '', frequency: mkParam('freq'), Q: mkParam('Q'), connect() {} };
     }
     createOscillator() {
-      return {
+      const osc = {
         type: 'sine',
-        frequency: { value: 0 },
-        connect() {},
-        start() { audioStats.startedSources++; },
+        frequency: {
+          value: 0,
+          setValueAtTime(v) { this.value = v; audioStats.chimeFreqs.push(v); },
+        },
+        connect(dest) { return dest; },
+        start() { audioStats.startedSources++; audioStats.oscTypes.push(osc.type); },
         stop() { audioStats.stoppedSources++; },
         disconnect() {},
       };
+      return osc;
     }
     close() {
       this.state = 'closed';
@@ -579,4 +588,34 @@ test('9. LithaCoffeeLoaderElement.track() syncs open attribute and emits litha-o
   assert.equal(el._events.filter((e) => e.type === 'litha-close').length, 1);
 
   el.disconnectedCallback();
+});
+
+// ---------------------------------------------------------------------------
+// Case 10: Procedural Web Audio physics (triangle pump, progress cavity modulation, D5->G5 ready chime)
+// ---------------------------------------------------------------------------
+test('10. Procedural audio uses triangle pump, modulates filters with progress, and plays D5->G5 chime only when unmuted', () => {
+  const mount = document.createElement('div');
+
+  // 10a. Muted by default (sound: false) must never instantiate AudioContext or play chime
+  const mutedLoader = createLithaLoader({ mount, showDelay: 0, sound: false, autoClose: false });
+  const ctxBeforeMuted = audioStats.contexts.length;
+  mutedLoader.show(10);
+  mutedLoader.setProgress(60);
+  mutedLoader.complete();
+  assert.equal(audioStats.contexts.length, ctxBeforeMuted, 'Muted loader must not create AudioContext');
+  mutedLoader.destroy();
+
+  // 10b. Unmuted (sound: true) uses triangle pump, modulates filter frequencies, and plays 588 Hz -> 784 Hz chime on complete()
+  const loader = createLithaLoader({ mount, showDelay: 0, sound: true, autoClose: false });
+  loader.show(5);
+  loader.setProgress(45);
+  loader.setProgress(85);
+  assert.ok(audioStats.oscTypes.includes('triangle'), 'Pump oscillator must use triangle wave for Missing Fundamental harmonics');
+  assert.ok(audioStats.freqTargets.length >= 4, 'Filter frequencies must modulate smoothly with progress');
+
+  loader.complete();
+  assert.ok(audioStats.chimeFreqs.includes(588), 'Ready chime must play D5 (588 Hz)');
+  assert.ok(audioStats.chimeFreqs.includes(784), 'Ready chime must play G5 (784 Hz)');
+
+  loader.destroy();
 });

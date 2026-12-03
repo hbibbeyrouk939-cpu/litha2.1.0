@@ -202,11 +202,11 @@ export function createLithaLoader(options = {}) {
   const onVis = () => {
     if (typeof document === 'undefined') return;
     if (document.hidden) { paused = true; sa(host, 'data-paused', 'true'); audio.stop(); }
-    else if (paused) { paused = false; host.removeAttribute('data-paused'); if (snd && state === 'running' && (dlg.open || dockOpen)) audio.start(); }
+    else if (paused) { paused = false; host.removeAttribute('data-paused'); if (snd && state === 'running' && (dlg.open || dockOpen)) audio.start(pct ?? 20); }
   };
   document.addEventListener?.('visibilitychange', onVis);
 
-  sb.addEventListener('click', () => { snd = !snd; renderSnd(); if (snd && state === 'running' && !document.hidden) audio.start(); else audio.stop(); });
+  sb.addEventListener('click', () => { snd = !snd; renderSnd(); if (snd && state === 'running' && !document.hidden) audio.start(pct ?? 20); else audio.stop(); });
   dm.addEventListener('click', dismissDlg);
   act.addEventListener('click', () => hideInt('action'));
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); dismissDlg(); });
@@ -228,6 +228,7 @@ export function createLithaLoader(options = {}) {
     if (unk) pr.removeAttribute('value'); else pr.value = pct;
     st(sts, rdy ? L.served : unk || pct < 20 ? L.waiting : pct < 78 ? L.pouring : L.finalizing);
     aw.classList.toggle('is-visible', rdy); act.tabIndex = rdy ? 0 : -1; eb.classList.toggle('is-hidden', rdy || !showEco);
+    if (snd && state === 'running' && !document.hidden) audio.setProgress(pct ?? 20);
   }
 
   function show(init = null) {
@@ -237,7 +238,7 @@ export function createLithaLoader(options = {}) {
     const open = () => {
       if (state !== 'running') return;
       opener = getDeepActiveElement(); dlg.showModal(); render();
-      if (document.hidden) { paused = true; sa(host, 'data-paused', 'true'); } else if (snd) audio.start();
+      if (document.hidden) { paused = true; sa(host, 'data-paused', 'true'); } else if (snd) audio.start(pct ?? 20);
     };
     if (showDelay === 0) open(); else openT = unrefTimer(setTimeout(open, showDelay));
   }
@@ -251,8 +252,9 @@ export function createLithaLoader(options = {}) {
 
   function complete() {
     if (state !== 'running') return;
-    audio.stop(); stopEco(); actCtrl = null;
-    if (!dlg.open && !dockOpen) { hideInt('complete-fast', true); onComplete?.(); onHide?.('complete-fast'); return; }
+    stopEco(); actCtrl = null;
+    if (!dlg.open && !dockOpen) { audio.stop(); hideInt('complete-fast', true); onComplete?.(); onHide?.('complete-fast'); return; }
+    if (snd && !document.hidden) audio.playReady(); else audio.stop();
     pct = 100; state = 'ready';
     if (adaptive) { closeDlg(); setDock(true); ann.textContent = L.ready; }
     render(); onComplete?.();

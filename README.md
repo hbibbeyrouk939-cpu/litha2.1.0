@@ -10,7 +10,7 @@
 
 ## Poids vérifié du build (synchronisé automatiquement par `npm run build`)
 
-- `dist/litha.js` : **38 880 B brut** (**13.19 Ko gzip** · **11.67 Ko brotli**)
+- `dist/litha.js` : **43 630 B brut** (**14.48 Ko gzip** · **12.80 Ko brotli**)
 - `dist/element.js` : **179 B brut** (**0.14 Ko gzip**)
 
 > **Statut de publication npm :** le paquet `litha-coffee-loading@2.1.1` est entièrement empaqueté et validé localement (`npm run validate:pkg`), prêt pour `npm publish --access public` dès l'ouverture des *Éléments attendus* le jeudi 3 décembre 2026 à 16h39.
