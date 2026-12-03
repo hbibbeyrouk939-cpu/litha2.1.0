@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../src/element.js"],
-  "sourcesContent": ["import { defineLithaLoader, LithaCoffeeLoaderElement } from './index.js';\n\ndefineLithaLoader();\n\nexport { defineLithaLoader, LithaCoffeeLoaderElement };\n"],
-  "mappings": "AAAA,OAAS,qBAAAA,EAAmB,4BAAAC,MAAgC,aAE5DD,EAAkB",
-  "names": ["defineLithaLoader", "LithaCoffeeLoaderElement"]
-}

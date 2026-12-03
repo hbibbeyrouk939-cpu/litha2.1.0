@@ -12,9 +12,10 @@ export const ECO_ICONS={
 };
 
 export const DEFAULT_ECO_TIPS=[
-  {icon:'wood',text:'Torréfaction aux granulés de bois à Rodez (−75 % de CO₂, source ADEME).'},
-  {icon:'sail',text:'Transport d’une partie de nos cafés par voilier-cargo (objectif 90 % en 2030).'},
-  {icon:'leaf',text:'Emballages biosourcés & démarche écoresponsable (ACV Think+ / ADEME).'},
+  {icon:'wood',text:'Torréfaction aux granulés de bois en France (−70 % de CO₂, source Litha Espresso).'},
+  {icon:'sail',text:'Cafés verts de Colombie importés en voilier-cargo bas-carbone.'},
+  {icon:'cup',text:'Recettes co-créées avec Vincent Ballot, Meilleur Ouvrier de France Torréfacteur.'},
+  {icon:'leaf',text:'Emballages biosourcés, démarche RSE & éco-conception (Think+).'},
   {icon:'handshake',text:'Rémunération équitable des producteurs · Made with respect.'},
 ];
 
@@ -40,12 +41,11 @@ export function buildIllustration(u){
     lg(`${u}-w`,D1,[[0,'#8C5636'],[50,'#7C4A2D'],[100,'#60361F']])+
     lg(`${u}-m`,D1,[[0,'#9CA6A0'],[52,'#7B8580'],[100,'#656F6A']])+
     `<radialGradient id="${u}-led-halo" cx="50%" cy="50%" r="50%">${stp([[0,'#4ADE80','.92'],[44,'#4ADE80','.42'],[78,'#6BBF8E','.14'],[100,'#4ADE80',0]])}</radialGradient>`+
-    `<filter id="${u}-s" x="-40%" y="-30%" width="180%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>`+
     `<clipPath id="${u}-sc"><rect x="149" y="139" width="22" height="90"/></clipPath><clipPath id="${u}-ig"><path d="${IG}"/></clipPath>`+
     lg(`${u}-e`,D2,[[0,'#3B1D0E'],[32,'#1E0D06'],[72,'#1A0B05'],[100,'#0E0603']])+
     lg(`${u}-crema`,D2,[[0,'#E6B882'],[58,'#C88A4B'],[100,'#75411D']])+
     lg(`${u}-foam`,D2,[[0,'#FFF9F0'],[65,'#EDD8BE'],[100,'#C88A4B']])+
-    lg(`${u}-sf`,'x1="0" y1="1" x2="0" y2="0"',[[0,'#fff',0],[35,'#F5F0E6','.24'],[72,'#fff','.16'],[100,'#fff',0]])+
+    lg(`${u}-sf`,'x1="0" y1="1" x2="0" y2="0"',[[0,'#fff',0],[32,'#F5F0E6','.28'],[70,'#fff','.18'],[100,'#fff',0]])+
     lg(`${u}-gb`,'x1="0" y1="0" x2="1" y2="0"',[[0,'#fff','.24'],[22,'#fff','.06'],[78,'#fff','.04'],[100,'#fff','.22']])+
     `</defs><g class="layer-backdrop"><circle cx="160" cy="138" r="108" fill="#93A89A" fill-opacity=".88"/><rect x="88" y="34" width="144" height="208" rx="4" fill="url(#${u}-w)"/><path d="M104 34v208m18-208v208m18-208v208m40-208v208m18-208v208m18-208v208" stroke="#5A321C" stroke-opacity=".28" stroke-width="1.2"/><rect x="52" y="242" width="216" height="10" rx="5" fill="#E6EAE4" fill-opacity=".92"/><ellipse cx="160" cy="242" rx="64" ry="5" fill="#0B1410" fill-opacity=".32"/></g>`+
     `<g class="layer-hopper"><rect x="126" y="16" width="68" height="24" rx="4" fill="#231914" fill-opacity=".82" stroke="#D2DAD5" stroke-opacity=".65" stroke-width="1.2"/><g class="hopper-beans">${BEANS}</g><rect x="124" y="14" width="72" height="4" rx="2" fill="#222625"/><path d="M130 19h60" stroke="#fff" stroke-opacity=".35"/></g>`+
@@ -54,7 +54,7 @@ export function buildIllustration(u){
     `<g class="layer-glass-back"><path d="${OG}" fill="url(#${u}-gb)"/><path d="${IG}" fill="#0D1410" fill-opacity=".28" stroke="#fff" stroke-opacity=".24" stroke-width=".9"/></g>`+
     `<g clip-path="url(#${u}-ig)"><g class="liquid-rise"><rect x="126" y="186" width="68" height="106" fill="url(#${u}-e)"/><g class="wave-back"><path d="M114 189q12-3 24 0t24 0 24 0 24 0 24 0v13H114Z" fill="#A86A35" fill-opacity=".55"/></g><g class="crema-layer"><g class="wave-front"><path class="crema-fill" d="M114 183q12 3 24 0t24 0 24 0 24 0 24 0v15H114Z" fill="url(#${u}-crema)"/></g></g></g></g>`+
     `<g class="layer-glass-front" stroke="#fff" stroke-linecap="round"><path d="${OG}" stroke-opacity=".62" stroke-width="1.35"/><path d="M143 233.2h34" stroke-opacity=".48" stroke-width="2"/><path d="M135.5 178l6.3 47" stroke-opacity=".42" stroke-width="1.8"/><path d="M184.5 178l-5.7 46" stroke-opacity=".22" stroke-width="1.2"/><ellipse cx="160" cy="172" rx="30.5" ry="2.2" fill="#fff" fill-opacity=".16" stroke-opacity=".72"/><rect class="cappuccino-mark-bg" x="142.5" y="187.5" width="35" height="31.5" rx="4" fill="#132219" stroke="none"/><g class="glass-brand-mark" fill="#fff"><path d="M149 189.5c-3 7-3.8 13-1.5 15 2.3 1.4 5.1-1.5 6.5-4.2" fill="none" stroke-width="1.85"/><circle cx="155.2" cy="194.7" r=".95" stroke="none"/><path d="M155.2 197.7c-.4 3.2-.4 5.6.3 6.8m3.9-11.8l-1.2 11.8" fill="none" stroke-width="1.55"/><path d="M154.5 197.1q5.3 1.2 10.3-1.8" fill="none" stroke-width="1.35"/><path d="M164.2 192.1l-1.8 14.2m.6-5.6c1.5-2.2 3.6-2 3.4.8l-.3 3" fill="none" stroke-width="1.5"/><path d="M172.4 199.9c-2.2-1.2-4 .6-3.8 3 .2 1.9 2.6 1.6 3.8-.6l1 2" fill="none" stroke-width="1.45"/><path d="M144.5 206.7h2.5m4.5 0h9.3m3.7 0h11v11h-31Z" fill="none" stroke-width="1.05" stroke-linejoin="round"/><text x="160" y="215.1" text-anchor="middle" stroke="none" font-family="system-ui,sans-serif" font-size="6.8" font-weight="800" letter-spacing=".9">ESPRESSO</text></g></g>`+
-    `<g class="steam-group" filter="url(#${u}-s)" stroke="url(#${u}-sf)" stroke-linecap="round"><path class="wisp wisp-1" d="M 149 168 C 146 162.5, 151.5 158, 149 153" stroke-width="1.8"/><path class="wisp wisp-2" d="M 160 167.5 C 162.8 161.5, 157.4 157, 160.2 152.5" stroke-width="2"/><path class="wisp wisp-3" d="M 171 168 C 168.5 162.5, 173.5 158, 170.8 153.5" stroke-width="1.6"/></g></svg></div>`;
+    `<g class="steam-group" stroke="url(#${u}-sf)" stroke-linecap="round"><path class="wisp wisp-1" d="M 149 168 C 146 162.5, 151.5 158, 149 153" stroke-width="2.2" stroke-opacity=".85"/><path class="wisp wisp-2" d="M 160 167.5 C 162.8 161.5, 157.4 157, 160.2 152.5" stroke-width="2.6" stroke-opacity=".9"/><path class="wisp wisp-3" d="M 171 168 C 168.5 162.5, 173.5 158, 170.8 153.5" stroke-width="1.9" stroke-opacity=".8"/></g></svg></div>`;
 }
 
 export const buildMiniGlass=u=>`<svg class="mini-glass-svg" viewBox="0 0 28 34" fill="none" aria-hidden="true"><defs><clipPath id="${u}-mc"><path d="M5.5 6h17l-2.3 20q-.5 2.5-3.2 2.5h-6q-2.7 0-3.2-2.5Z"/></clipPath></defs><path d="M3 4h22l-3 25q-.6 2.5-3.5 2.5h-9q-2.9 0-3.5-2.5Z" fill="rgba(147,168,154,.16)" stroke="var(--bb)" stroke-width="1.3"/><g clip-path="url(#${u}-mc)"><g class="mini-liquid"><rect x="4" y="10" width="20" height="24" fill="#1A0B05"/><rect x="4" y="7" width="20" height="4.5" fill="#C88A4B"/></g></g><path d="M6.2 7l2 19" stroke="#fff" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round"/></svg>`;
@@ -69,7 +69,7 @@ function makeCloner(fn){
     const f=tpl.content.cloneNode(true);
     if(typeof f.querySelectorAll==='function'){
       f.querySelectorAll('[id]').forEach(n=>{if(n.id?.startsWith(T))n.id=u+n.id.slice(T.length)});
-      for(const a of['fill','stroke','clip-path','filter'])f.querySelectorAll(`[${a}*="${T}"]`).forEach(n=>{const v=n.getAttribute(a);if(v)n.setAttribute(a,v.replaceAll(T,u))});
+      for(const a of['fill','stroke','clip-path'])f.querySelectorAll(`[${a}*="${T}"]`).forEach(n=>{const v=n.getAttribute(a);if(v)n.setAttribute(a,v.replaceAll(T,u))});
     }
     return f;
   };

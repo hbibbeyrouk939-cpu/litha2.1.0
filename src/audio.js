@@ -1,3 +1,4 @@
+export const unrefTimer = (t) => (t?.unref?.(), t);
 let cachedNoiseBuffer=null;
 function getNoiseBuffer(ctx){
   if(cachedNoiseBuffer?.sampleRate===ctx.sampleRate)return cachedNoiseBuffer;
@@ -31,7 +32,7 @@ export function createAudioEngine(){
     try{
       if(ctx&&gain){const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(Math.max(1e-4,gain.gain.value),t);gain.gain.exponentialRampToValueAtTime(1e-4,t+.18)}
       pend=[ns,osc];ns=osc=null;
-      stopTimer=setTimeout(()=>{stopTimer=null;flush()},210);
+      stopTimer=unrefTimer(setTimeout(()=>{stopTimer=null;flush()},210));
     }catch{flush()}
   }
   function destroy(){stop();flush();if(ctx){try{ctx.close()}catch{}ctx=null}gain=null}

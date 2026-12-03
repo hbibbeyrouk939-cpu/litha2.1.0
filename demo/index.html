@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Litha Coffee Loading v2.1 · Comptoir Interactif &amp; Hub /defis</title>
+  <meta name="description" content="Litha Coffee Loading v2.1.1 : composant npm zéro dépendance, accessible WCAG 2.2 AA et sobre en ressources pour Litha Espresso Chartres (La Nuit de l'Info 2026)." />
+  <title>Litha Coffee Loading v2.1.1 · Comptoir Litha Espresso &amp; Hub /defis</title>
   <style>
     :root {
       --bg: #FAF8F2;
@@ -35,6 +36,8 @@
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       background: var(--bg);
@@ -44,6 +47,29 @@
     }
 
     a { color: var(--accent); }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -64px;
+      z-index: 100;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    :focus-visible, :target, button, a, summary, input {
+      scroll-margin-top: 84px;
+    }
 
     header {
       position: sticky;
@@ -71,7 +97,8 @@
       text-decoration: none;
       color: var(--ink);
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      min-height: 44px;
     }
 
     .brand-badge {
@@ -103,6 +130,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       min-height: 44px;
+      min-width: 44px;
       padding: 0 14px;
       display: inline-flex;
       align-items: center;
@@ -117,7 +145,7 @@
       border-color: var(--accent);
     }
 
-    button:focus-visible, .tab-link:focus-visible, input:focus-visible {
+    button:focus-visible, .tab-link:focus-visible, input:focus-visible, summary:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
@@ -135,33 +163,57 @@
     main {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 32px 20px 64px;
     }
 
     .view[hidden] { display: none; }
 
-    /* Hero Editorial Split */
+    /* Hero Editorial Split — Comptoir Litha Espresso */
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-      gap: 32px;
+      gap: 36px;
       align-items: center;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 36px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 3.8vw, 2.7rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
     }
 
     .lead {
-      margin: 0 0 20px;
+      margin: 0 0 22px;
       color: var(--ink-muted);
-      max-width: 60ch;
+      max-width: 56ch;
       font-size: 15.5px;
+    }
+
+    .hero-drinks {
+      margin-bottom: 12px;
+    }
+
+    .tasting-note {
+      margin: 0 0 22px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg-alt);
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
     }
 
     .hero-actions {
@@ -185,30 +237,128 @@
       font-size: 13px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
+      gap: 8px;
     }
 
-    /* Interactive Counter Grid */
+    /* Brand Storytelling Strip */
+    .story-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .story-item strong {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .story-item span {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Progressive Disclosure Developer Drawer */
     .section {
-      padding-top: 32px;
+      padding-top: 28px;
+    }
+
+    .dev-drawer {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .dev-summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 56px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-alt);
+      font-weight: 700;
+      color: var(--ink);
+      user-select: none;
+      transition: background-color 0.16s ease;
+    }
+
+    .dev-summary::-webkit-details-marker { display: none; }
+
+    .dev-summary:hover {
+      background: var(--accent-soft);
+    }
+
+    .dev-summary-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .dev-hint {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .dev-chevron {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .dev-drawer[open] .dev-chevron {
+      transform: rotate(180deg);
+    }
+
+    .dev-drawer-body {
+      padding: 22px 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 22px;
     }
 
     h2 {
-      margin: 0 0 14px;
-      font-size: 1.3rem;
+      margin: 0 0 12px;
+      font-size: 1.2rem;
       letter-spacing: -0.01em;
     }
 
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 20px;
     }
 
     .panel-box {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    #view-defis .panel-box {
+      background: var(--surface);
     }
 
     .scenario-list {
@@ -226,7 +376,7 @@
       font-size: 13.5px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
-      min-height: 54px;
+      min-height: 52px;
     }
 
     .control-row {
@@ -254,7 +404,7 @@
 
     .seg-btn {
       min-height: 44px;
-      padding: 0 12px;
+      padding: 0 14px;
       font-size: 13.5px;
     }
 
@@ -371,44 +521,68 @@
     pre { margin: 0; }
 
     @media (max-width: 820px) {
-      .hero, .counter-grid {
+      .hero, .story-strip, .counter-grid, .scenario-list {
         grid-template-columns: 1fr;
       }
-      .scenario-list {
-        grid-template-columns: 1fr;
+      .hero {
+        gap: 24px;
       }
+      .dev-summary {
+        padding: 12px 14px;
+      }
+      .dev-drawer-body {
+        padding: 16px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
   <header>
     <div class="nav-inner">
       <a class="brand" href="#/">
         <span class="brand-badge" aria-hidden="true">L</span>
-        <span>Litha Coffee Loading · v2.1</span>
+        <span>Litha Coffee Loading · v2.1.1</span>
       </a>
       <nav class="nav-tabs" aria-label="Navigation principale">
-        <a class="tab-link" id="tab-counter" href="#/" aria-current="page">Comptoir interactif</a>
+        <a class="tab-link" id="tab-counter" href="#/" aria-current="page">Comptoir</a>
         <a class="tab-link" id="tab-defis" href="#/defis">Hub Jury /defis</a>
         <button id="header-theme-btn" type="button" aria-pressed="false">Mode sombre</button>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- VIEW 1: INTERACTIVE COUNTER -->
+  <main id="main-content" tabindex="-1">
+    <!-- VIEW 1: EDITORIAL COMPTOIR LITHA ESPRESSO -->
     <section id="view-counter" class="view">
       <div class="hero">
         <div>
+          <p class="eyebrow">Litha Espresso Chartres · Made with respect</p>
           <h1>Faites couler le café, pas les performances.</h1>
           <p class="lead">
-            Composant npm zéro dépendance (<strong>v2.1.0</strong>) conçu pour <strong>Litha Espresso Chartres</strong> :
-            machine professionnelle bicolore en SVG natif, verre conique double paroi,
-            API <code>AbortSignal</code>, Web Component <code>&lt;litha-coffee-loader&gt;</code>, sobriété GPU et accessibilité WCAG 2.2 AA.
+            Composant JavaScript zéro dépendance conçu pour <strong>Litha Espresso Chartres</strong> :
+            suivi réel <code>ReadableStream</code>, Web Component <code>&lt;litha-coffee-loader&gt;</code>, sobriété GPU et accessibilité WCAG 2.2 AA.
           </p>
+
+          <div class="seg-group hero-drinks" role="group" aria-label="Sélection de la boisson">
+            <button class="seg-btn" data-drink="espresso" aria-pressed="true" type="button">Espresso</button>
+            <button class="seg-btn" data-drink="lungo" aria-pressed="false" type="button">Lungo</button>
+            <button class="seg-btn" data-drink="cappuccino" aria-pressed="false" type="button">Cappuccino</button>
+          </div>
+
+          <p id="tasting-note" class="tasting-note" aria-live="polite">
+            Extraction courte · crema veloutée · double paroi transparente.
+          </p>
+
           <div class="hero-actions">
             <button id="btn-quick-demo" class="btn-primary" type="button">Lancer un espresso (3,5 s)</button>
-            <button id="btn-jury-jump" type="button">Ouvrir la fiche /defis</button>
+            <button id="btn-jury-jump" type="button">Hub Jury /defis (15 s)</button>
           </div>
         </div>
 
@@ -421,85 +595,105 @@
         </div>
       </div>
 
-      <div class="section counter-grid">
-        <!-- ReadableStream Scenarios + AbortSignal -->
-        <div class="panel-box">
-          <h2>Scénarios <code>ReadableStream</code> &amp; <code>AbortSignal</code></h2>
-          <p style="margin-top:0;color:var(--ink-muted);font-size:14px;">
-            Chaque essai lit un flux local octet par octet pour mesurer une progression authentique dans votre navigateur.
-          </p>
-          <div class="scenario-list">
-            <button id="sc-known" class="btn-primary" type="button">Taille connue (octets)</button>
-            <button id="sc-unknown" type="button">Durée inconnue (gouttes)</button>
-            <button id="sc-instant" type="button">Lecture mémoire (&lt;120ms)</button>
-            <button id="sc-error" type="button">Interruption réseau</button>
-            <button id="sc-abort" type="button">Tester AbortSignal (timeout 1,5 s)</button>
-            <button id="sc-cancel-active" type="button">Annuler le flux actif</button>
+      <!-- Brand Storytelling Strip grounded in official Litha Espresso Chartres sources -->
+      <section class="story-strip" aria-label="Engagements Litha Espresso Chartres">
+        <article class="story-item">
+          <strong>Torréfaction aux pellets · −70 % CO₂</strong>
+          <span>Torréfacteur à granulés de bois en France pour une pause café engagée (source Litha Espresso).</span>
+        </article>
+        <article class="story-item">
+          <strong>Vincent Ballot (MOF) &amp; Voilier-cargo</strong>
+          <span>Recettes co-créées avec un Meilleur Ouvrier de France et cafés verts de Colombie importés à la voile.</span>
+        </article>
+        <article class="story-item">
+          <strong>Sobriété d'usage · <span data-bundle-gz>14.61 Ko</span></strong>
+          <span>0 dépendance, pause automatique onglet caché · agence Litha Espresso Chartres (Franck Radigois).</span>
+        </article>
+      </section>
+
+      <!-- Progressive Disclosure: Developer QA & Advanced Scenarios -->
+      <details class="dev-drawer" id="dev-drawer">
+        <summary class="dev-summary">
+          <span class="dev-summary-copy">
+            <span>Outils développeur &amp; scénarios avancés</span>
+            <span class="dev-hint">ReadableStream · AbortSignal · Contrôle manuel · Mode Adaptive Dock · Web Component</span>
+          </span>
+          <svg class="dev-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+
+        <div class="dev-drawer-body">
+          <div class="counter-grid">
+            <!-- ReadableStream Scenarios + AbortSignal -->
+            <div class="panel-box">
+              <h2>Scénarios <code>ReadableStream</code> &amp; <code>AbortSignal</code></h2>
+              <p style="margin-top:0;color:var(--ink-muted);font-size:14px;">
+                Chaque essai lit un flux local octet par octet pour mesurer une progression authentique dans votre navigateur.
+              </p>
+              <div class="scenario-list">
+                <button id="sc-known" class="btn-primary" type="button">Taille connue (octets)</button>
+                <button id="sc-unknown" type="button">Durée inconnue (gouttes)</button>
+                <button id="sc-instant" type="button">Lecture mémoire (&lt;120ms)</button>
+                <button id="sc-error" type="button">Interruption réseau</button>
+                <button id="sc-abort" type="button">Tester AbortSignal (timeout 1,5 s)</button>
+                <button id="sc-cancel-active" type="button">Annuler le flux actif</button>
+              </div>
+              <div class="receipt" id="stream-receipt" role="status" aria-live="polite">
+                Prêt au comptoir : lancez un scénario pour inspecter les octets lus, la durée et les signaux d'annulation.
+              </div>
+            </div>
+
+            <!-- Manual Slider + Live Customization -->
+            <div class="panel-box">
+              <h2>Contrôle manuel &amp; personnalisation</h2>
+              <div class="slider-wrap" style="padding-bottom:14px;border-bottom:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <label for="manual-slider" class="control-label">Niveau d'extraction manuel</label>
+                  <strong id="slider-readout" style="font-variant-numeric:tabular-nums;color:var(--accent);">78 %</strong>
+                </div>
+                <input id="manual-slider" type="range" min="0" max="100" value="78" />
+                <div class="inline-actions" style="margin-bottom:0;">
+                  <button id="btn-open-manual" type="button">Ouvrir modale à ce niveau</button>
+                  <button id="btn-mark-ready" type="button">Tester état 100 % (prêt)</button>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <span class="control-label">Présentation</span>
+                <div class="seg-group" role="group" aria-label="Mode de présentation">
+                  <button class="seg-btn" data-mode="modal" aria-pressed="true" type="button">Modal</button>
+                  <button class="seg-btn" data-mode="adaptive" aria-pressed="false" type="button">Adaptive Dock</button>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <span class="control-label">Options UX &amp; Accessibilité</span>
+                <div class="seg-group">
+                  <button class="seg-btn" id="toggle-eco" aria-pressed="true" type="button">Messages RSE</button>
+                  <button class="seg-btn" id="toggle-sound" aria-pressed="false" type="button">Son Web Audio</button>
+                  <button class="seg-btn" id="toggle-rm" aria-pressed="false" type="button">Reduced Motion</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="receipt" id="stream-receipt" role="status" aria-live="polite">
-            Prêt au comptoir : lancez un scénario pour inspecter les octets lus, la durée et les signaux d'annulation.
+
+          <!-- Live Web Component Bench -->
+          <div class="panel-box">
+            <h2>Banc d'essai Web Component <code>&lt;litha-coffee-loader&gt;</code></h2>
+            <p style="margin-top:0;color:var(--ink-muted);font-size:14px;">
+              Démontre la mise à jour déclarative <code>10 % → 40 % → 75 % → 100 %</code> sur la balise native sans fermer ni rouvrir <code>&lt;dialog&gt;</code> (<code>litha-open = 1</code>).
+            </p>
+            <div class="inline-actions">
+              <button id="btn-wc-demo" class="btn-primary" type="button">Tester &lt;litha-coffee-loader&gt; en direct</button>
+            </div>
+            <div class="receipt" id="wc-receipt" role="status" aria-live="polite">
+              En attente : cliquez pour piloter la balise &lt;litha-coffee-loader&gt; et compter ses événements DOM.
+            </div>
+            <litha-coffee-loader id="live-wc" auto-close="true" close-delay="1200" show-delay="0"></litha-coffee-loader>
           </div>
         </div>
-
-        <!-- Manual Slider + Live Customization -->
-        <div class="panel-box">
-          <h2>Contrôle manuel &amp; personnalisation</h2>
-          <div class="slider-wrap" style="padding-bottom:14px;border-bottom:1px solid var(--border);">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <label for="manual-slider" class="control-label">Niveau d'extraction manuel</label>
-              <strong id="slider-readout" style="font-variant-numeric:tabular-nums;color:var(--accent);">78 %</strong>
-            </div>
-            <input id="manual-slider" type="range" min="0" max="100" value="78" />
-            <div class="inline-actions" style="margin-bottom:0;">
-              <button id="btn-open-manual" type="button">Ouvrir modale à ce niveau</button>
-              <button id="btn-mark-ready" type="button">Tester état 100 % (prêt)</button>
-            </div>
-          </div>
-
-          <div class="control-row">
-            <span class="control-label">Boisson</span>
-            <div class="seg-group" role="group" aria-label="Choix de la boisson">
-              <button class="seg-btn" data-drink="espresso" aria-pressed="true" type="button">Espresso</button>
-              <button class="seg-btn" data-drink="lungo" aria-pressed="false" type="button">Lungo</button>
-              <button class="seg-btn" data-drink="cappuccino" aria-pressed="false" type="button">Cappuccino</button>
-            </div>
-          </div>
-
-          <div class="control-row">
-            <span class="control-label">Présentation</span>
-            <div class="seg-group" role="group" aria-label="Mode de présentation">
-              <button class="seg-btn" data-mode="modal" aria-pressed="true" type="button">Modal</button>
-              <button class="seg-btn" data-mode="adaptive" aria-pressed="false" type="button">Adaptive Dock</button>
-            </div>
-          </div>
-
-          <div class="control-row">
-            <span class="control-label">Options UX &amp; Accessibilité</span>
-            <div class="seg-group">
-              <button class="seg-btn" id="toggle-eco" aria-pressed="true" type="button">Messages RSE</button>
-              <button class="seg-btn" id="toggle-sound" aria-pressed="false" type="button">Son Web Audio</button>
-              <button class="seg-btn" id="toggle-rm" aria-pressed="false" type="button">Reduced Motion</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Live Web Component Bench -->
-      <div class="section">
-        <div class="panel-box">
-          <h2>Banc d'essai Web Component <code>&lt;litha-coffee-loader&gt;</code></h2>
-          <p style="margin-top:0;color:var(--ink-muted);font-size:14px;">
-            Démontre la mise à jour déclarative <code>10 % → 40 % → 75 % → 100 %</code> sur la balise native sans fermer ni rouvrir <code>&lt;dialog&gt;</code> (<code>litha-open = 1</code>).
-          </p>
-          <div class="inline-actions">
-            <button id="btn-wc-demo" class="btn-primary" type="button">Tester &lt;litha-coffee-loader&gt; en direct</button>
-          </div>
-          <div class="receipt" id="wc-receipt" role="status" aria-live="polite">
-            En attente : cliquez pour piloter la balise &lt;litha-coffee-loader&gt; et compter ses événements DOM.
-          </div>
-          <litha-coffee-loader id="live-wc" auto-close="true" close-delay="1200" show-delay="0"></litha-coffee-loader>
-        </div>
-      </div>
+      </details>
     </section>
 
     <!-- VIEW 2: /defis JURY PROOF HUB -->
@@ -508,7 +702,7 @@
         <div>
           <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:var(--accent);">LA NUIT DE L'INFO 2026 · 20ᵉ ÉDITION</p>
           <h1 style="margin:0;font-size:1.65rem;">Litha Coffee Loading – Faites couler le café, pas les performances !</h1>
-          <p style="margin:6px 0 0;color:var(--ink-muted);">Partenaire : <strong>Litha Espresso Chartres</strong> · Hub : Lycée Fulbert · Paquet npm : <code>litha-coffee-loading@2.1.0</code></p>
+          <p style="margin:6px 0 0;color:var(--ink-muted);">Partenaire : <strong>Litha Espresso Chartres</strong> · Hub : Lycée Fulbert · Paquet npm : <code>litha-coffee-loading@2.1.1</code></p>
         </div>
         <button id="btn-jury-15s" class="btn-primary" type="button">Lancer le test jury (15 s)</button>
       </div>
@@ -518,31 +712,31 @@
           <h2>Scénario de vérification jury en 15 secondes</h2>
           <ol class="steps">
             <li>Cliquez sur <strong>« Lancer le test jury (15 s) »</strong> : la modale s'ouvre en mode adaptatif avec un flux <code>ReadableStream</code> mesuré, le focus initial sur « En arrière-plan » (<code>autofocus</code>).</li>
-            <li>Observez l'apparition immédiate du café dès <code>1–2 %</code>, le double jet sans espace d'air, la vapeur confinée sous les buses et les messages RSE sourcés <strong>ADEME / Think+</strong>.</li>
+            <li>Observez l'apparition immédiate du café dès <code>1–2 %</code>, le double jet sans espace d'air, la vapeur confinée sous les buses (0 filtre <code>feGaussianBlur</code>) et les engagements officiels <strong>Litha Espresso</strong>.</li>
             <li>Appuyez sur <strong>Échap</strong> pour voir glisser le <code>.dock</code> discret (<code>role="region"</code>), puis cliquez sur <strong>Afficher</strong> pour revenir à la modale.</li>
             <li>À <code>100 %</code>, vérifiez l'indicateur émeraude sur l'écran de la machine, la coupure propre du jet et la stabilité verticale (zéro rebond de hauteur).</li>
           </ol>
         </div>
 
         <div class="panel-box">
-          <h2>Preuves statiques &amp; mathématiques vérifiées (v2.1.0)</h2>
+          <h2>Preuves statiques &amp; mathématiques vérifiées (v2.1.1)</h2>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Critère vérifié</th><th>Valeur dans le dépôt v2.1.0</th></tr>
+                <tr><th>Critère vérifié</th><th>Valeur dans le dépôt v2.1.1</th></tr>
               </thead>
               <tbody>
                 <tr><td>Dépendances runtime</td><td><strong>0 dépendance</strong> (ESM + <code>.d.ts</code> + <code>./element</code>)</td></tr>
-                <tr><td>Poids <code>dist/litha.js</code> minifié</td><td><strong id="bundle-size-cell" data-bundle-size>13.03 Ko gzip (36.9 Ko brut)</strong></td></tr>
-                <tr><td>Tree Shaking</td><td><code>"sideEffects": ["./dist/element.js"]</code> vérifié</td></tr>
-                <tr><td>Hygiène GPU / CSS</td><td><strong>0</strong> <code>will-change</code>, <strong>0</strong> <code>background-position</code>, <strong>0</strong> <code>backdrop-filter</code>, LEDs en <code>&lt;radialGradient&gt;</code></td></tr>
+                <tr><td>Poids <code>dist/litha.js</code></td><td><strong id="bundle-size-cell" data-bundle-size>14.61 Ko gzip · 13.10 Ko brotli (45.9 Ko brut — SVG + CSS + Web Audio inclus)</strong></td></tr>
+                <tr><td>Tree Shaking &amp; SSR</td><td><code>"sideEffects": ["./dist/element.js"]</code> · <code>test/ssr.test.js</code> isolé</td></tr>
+                <tr><td>Hygiène GPU / CSS</td><td><strong>0</strong> <code>will-change</code>, <strong>0</strong> <code>background-position</code>, <strong>0</strong> <code>backdrop-filter</code>, <strong>0</strong> <code>feGaussianBlur</code></td></tr>
                 <tr><td>Contraste WCAG 2.2</td><td>Texte <strong>15.56:1</strong> / <strong>15.70:1</strong> · Pistes <strong>≥ 3.43:1</strong> · Cappuccino <strong>8.83:1</strong> · Cibles <strong>44×44 px</strong></td></tr>
-                <tr><td>Sources RSE intégrées</td><td>Torréfaction granulés de bois Rodez (−75 % CO₂, <strong>ADEME</strong>), ACV <strong>Think+</strong>, voilier-cargo, commerce équitable</td></tr>
+                <tr><td>Engagements Litha</td><td>Torréfaction granulés de bois (<strong>−70 % CO₂</strong>), <strong>Vincent Ballot (MOF)</strong>, voilier-cargo Colombie, <strong>Think+</strong></td></tr>
               </tbody>
             </table>
           </div>
           <div class="note-box">
-            <strong>Transparence métriques navigateur :</strong> les FPS réels, la mémoire GPU et les Core Web Vitals (LCP/INP/CLS) se mesurent dans votre navigateur via <em>Chrome DevTools (Performance + Paint flashing)</em>, <em>Lighthouse Timespan</em>, l'API <code>LoAF</code> et <code>npm run test:e2e</code> (Playwright + <code>@axe-core/playwright</code>).
+            <strong>Transparence métriques &amp; npm :</strong> le paquet <code>litha-coffee-loading@2.1.1</code> est prêt et validé localement (publication npm déclenchée dès l'ouverture des <em>Éléments attendus</em> le 3 décembre à 16h39). Les FPS et Core Web Vitals réels se vérifient via <em>Chrome DevTools (Performance + Paint flashing)</em> et <code>npm run test:e2e</code>.
           </div>
         </div>
       </div>
@@ -555,7 +749,7 @@
               <tr><th>Actif</th><th>Technique</th><th>Licence</th></tr>
             </thead>
             <tbody>
-              <tr><td>Machine Litha &amp; verre double paroi</td><td>Inline SVG original (<code>viewBox="0 0 320 264"</code>, axe <code>cx = 160</code>)</td><td>MIT (100 % code)</td></tr>
+              <tr><td>Machine Litha &amp; verre double paroi</td><td>Inline SVG original (<code>viewBox="0 0 320 264"</code>, axe <code>cx = 160</code>, 0 <code>feGaussianBlur</code>)</td><td>MIT (100 % code)</td></tr>
               <tr><td>Icônes RSE (tasse, granulés, voilier, feuille, équitable)</td><td>Inline SVG monoline arrondi (<code>#0B663A</code>)</td><td>MIT (100 % code)</td></tr>
               <tr><td>Son d'extraction espresso (optionnel)</td><td>Synthèse <code>Web Audio API</code> avec cache <code>AudioBuffer</code> (0 fichier audio)</td><td>MIT (100 % code)</td></tr>
               <tr><td>Typographie</td><td>Pile système native (0 requête réseau externe)</td><td>Natif OS/Navigateur</td></tr>
@@ -604,6 +798,21 @@ import 'litha-coffee-loading/element';
 
     defineLithaLoader();
 
+    const TASTING_NOTES = {
+      espresso: {
+        note: 'Extraction courte · crema veloutée · double paroi transparente.',
+        cta: 'Lancer un espresso (3,5 s)',
+      },
+      lungo: {
+        note: 'Extraction allongée · arômes équilibrés · notes torréfiées douces.',
+        cta: 'Lancer un lungo (3,5 s)',
+      },
+      cappuccino: {
+        note: 'Mousse onctueuse · contraste renforcé (8.83:1) · pause gourmande.',
+        cta: 'Lancer un cappuccino (3,5 s)',
+      },
+    };
+
     const state = {
       theme: 'light',
       beverage: 'espresso',
@@ -617,6 +826,8 @@ import 'litha-coffee-loading/element';
     // Live Preview
     const previewMount = document.getElementById('live-preview-mount');
     const previewPctLabel = document.getElementById('preview-pct-label');
+    const tastingNoteEl = document.getElementById('tasting-note');
+    const quickDemoBtn = document.getElementById('btn-quick-demo');
     const previewEl = createCoffeePreview({
       level: state.manualLevel / 100,
       state: 'running',
@@ -776,7 +987,7 @@ import 'litha-coffee-loading/element';
     }
 
     // Bind stream controls
-    document.getElementById('btn-quick-demo').addEventListener('click', () => runStreamScenario('known'));
+    quickDemoBtn.addEventListener('click', () => runStreamScenario('known'));
     document.getElementById('sc-known').addEventListener('click', () => runStreamScenario('known'));
     document.getElementById('sc-unknown').addEventListener('click', () => runStreamScenario('unknown'));
     document.getElementById('sc-instant').addEventListener('click', () => runStreamScenario('instant'));
@@ -868,8 +1079,14 @@ import 'litha-coffee-loading/element';
 
     document.querySelectorAll('[data-drink]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.beverage = btn.dataset.drink;
-        document.querySelectorAll('[data-drink]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        const drink = btn.dataset.drink;
+        state.beverage = drink;
+        document.querySelectorAll('[data-drink]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.drink === drink)));
+        const meta = TASTING_NOTES[drink];
+        if (meta) {
+          tastingNoteEl.textContent = meta.note;
+          quickDemoBtn.textContent = meta.cta;
+        }
         syncPreview();
       });
     });

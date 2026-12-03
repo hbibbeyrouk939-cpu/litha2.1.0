@@ -1,50 +1,21 @@
-import test from 'node:test';
+import test, { beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 
-const entryUrl = existsSync(new URL('../dist/litha.js', import.meta.url))
-  ? '../dist/litha.js'
-  : '../src/index.js';
+function resolveEntryUrl() {
+  const distUrl = new URL('../dist/litha.js', import.meta.url);
+  if (!existsSync(distUrl)) return '../src/index.js';
+  const distMtime = statSync(distUrl).mtimeMs;
+  const srcFiles = ['../src/index.js', '../src/loader.js', '../src/audio.js', '../src/svg.js', '../src/styles.js', '../src/preview.js'];
+  const newestSrc = Math.max(...srcFiles.map((f) => statSync(new URL(f, import.meta.url)).mtimeMs));
+  return distMtime >= newestSrc ? '../dist/litha.js' : '../src/index.js';
+}
 
-// Import BEFORE any DOM shim to prove pure Node.js / SSR import safety
-const mod = await import(entryUrl);
-const { createLithaLoader, createCoffeePreview, LithaCoffeeLoaderElement } = mod;
-
-// ---------------------------------------------------------------------------
-// Case 7 (executed first in pure Node.js without document): SSR safety
-// ---------------------------------------------------------------------------
-test('7. Pure Node.js SSR safety without DOM shim', async () => {
-  assert.equal(typeof globalThis.document, 'undefined');
-
-  let completed = false;
-  const loader = createLithaLoader({ onComplete: () => { completed = true; } });
-  loader.show(10);
-  loader.setProgress(50);
-  loader.setTheme('dark');
-  loader.setBeverage('cappuccino');
-  loader.setReducedMotion(true);
-
-  const value = await loader.track(async (update, signal) => {
-    assert.equal(signal.aborted, false);
-    update(80);
-    return 'ssr-ok';
-  }, 0);
-
-  assert.equal(value, 'ssr-ok');
-  assert.equal(completed, true);
-
-  const ac = new AbortController();
-  ac.abort(new Error('ssr-aborted'));
-  await assert.rejects(() => loader.track(async () => 'never', { signal: ac.signal }), /ssr-aborted/);
-
-  const preview = createCoffeePreview({ level: 0.5 });
-  assert.equal(typeof preview.update, 'function');
-  preview.update({ level: 1 });
-  loader.destroy();
-});
+const mod = await import(resolveEntryUrl());
+const { createLithaLoader, LithaCoffeeLoaderElement } = mod;
 
 // ---------------------------------------------------------------------------
-// Lightweight DOM + Web Audio + matchMedia shim for cases 1-6 & 8
+// Lightweight DOM + Web Audio + matchMedia shim (scoped per test)
 // ---------------------------------------------------------------------------
 function installDomShim() {
   class MockClassList {
@@ -155,6 +126,10 @@ function installDomShim() {
     removeEventListener(type, fn) {
       docListeners.get(type)?.delete(fn);
     },
+    dispatchEvent(evt) {
+      for (const fn of [...(docListeners.get(evt.type) || [])]) fn(evt);
+      return true;
+    },
     _listenerCount(type) {
       return docListeners.get(type)?.size ?? 0;
     },
@@ -170,8 +145,7 @@ function installDomShim() {
     };
   }
 
-  // Mock Web Audio API to track AudioContext lifecycle and stop/close cleanup
-  const audioStats = { contexts: [], stoppedSources: 0, closedContexts: 0 };
+  const audioStats = { contexts: [], startedSources: 0, stoppedSources: 0, closedContexts: 0 };
   globalThis.AudioContext = class MockAudioContext {
     constructor() {
       this.sampleRate = 44100;
@@ -201,7 +175,7 @@ function installDomShim() {
         buffer: null,
         loop: false,
         connect() {},
-        start() {},
+        start() { audioStats.startedSources++; },
         stop() { audioStats.stoppedSources++; },
         disconnect() {},
       };
@@ -214,7 +188,7 @@ function installDomShim() {
         type: 'sine',
         frequency: { value: 0 },
         connect() {},
-        start() {},
+        start() { audioStats.startedSources++; },
         stop() { audioStats.stoppedSources++; },
         disconnect() {},
       };
@@ -225,7 +199,6 @@ function installDomShim() {
     }
   };
 
-  // Mock matchMedia for setTheme('auto') dynamic listener verification
   const mediaState = { matches: false, listeners: new Set() };
   globalThis.matchMedia = () => ({
     get matches() { return mediaState.matches; },
@@ -240,7 +213,56 @@ function installDomShim() {
   return { MockElement, audioStats, mediaState };
 }
 
-const { audioStats, mediaState } = installDomShim();
+let audioStats;
+let mediaState;
+let restoreGlobals = null;
+
+function withCleanDomShim() {
+  const prevDoc = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  const prevAudio = Object.getOwnPropertyDescriptor(globalThis, 'AudioContext');
+  const prevMatch = Object.getOwnPropertyDescriptor(globalThis, 'matchMedia');
+  const env = installDomShim();
+  audioStats = env.audioStats;
+  mediaState = env.mediaState;
+  return () => {
+    if (prevDoc) Object.defineProperty(globalThis, 'document', prevDoc);
+    else delete globalThis.document;
+    if (prevAudio) Object.defineProperty(globalThis, 'AudioContext', prevAudio);
+    else delete globalThis.AudioContext;
+    if (prevMatch) Object.defineProperty(globalThis, 'matchMedia', prevMatch);
+    else delete globalThis.matchMedia;
+  };
+}
+
+beforeEach(() => { restoreGlobals = withCleanDomShim(); });
+afterEach(() => { restoreGlobals?.(); restoreGlobals = null; });
+
+function createTestableElementClass() {
+  return class TestableLithaElement extends LithaCoffeeLoaderElement {
+    constructor() {
+      super();
+      this._attrs = new Map();
+      this._events = [];
+    }
+    hasAttribute(k) { return this._attrs.has(k); }
+    getAttribute(k) { return this._attrs.get(k) ?? null; }
+    setAttribute(k, v) {
+      const old = this._attrs.get(k) ?? null;
+      const next = String(v);
+      this._attrs.set(k, next);
+      this.attributeChangedCallback(k, old, next);
+    }
+    removeAttribute(k) {
+      const old = this._attrs.get(k) ?? null;
+      this._attrs.delete(k);
+      this.attributeChangedCallback(k, old, null);
+    }
+    dispatchEvent(evt) {
+      this._events.push({ type: evt.type, detail: evt.detail });
+      return true;
+    }
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Case 1: Progress bounds & TypeError
@@ -311,14 +333,12 @@ test('3. Generation tickets isolate overlapping track() operations cleanly', asy
   const loader = createLithaLoader({ mount, showDelay: 0, autoClose: false });
   const valueEl = mount.children[0].shadowRoot.querySelector('.value');
 
-  let resolveFirst;
   let updateFirst;
   let firstSignal;
   const firstPromise = loader.track(
-    (update, signal) => new Promise((res) => {
+    (update, signal) => new Promise(() => {
       updateFirst = update;
       firstSignal = signal;
-      resolveFirst = res;
     }),
     10
   );
@@ -333,8 +353,7 @@ test('3. Generation tickets isolate overlapping track() operations cleanly', asy
   }, 20);
 
   assert.equal(secondResult, 'second-ok');
-  resolveFirst('first-ok');
-  assert.equal(await firstPromise, 'first-ok');
+  await assert.rejects(() => firstPromise, { name: 'AbortError' });
 
   loader.destroy();
 });
@@ -359,7 +378,7 @@ test('4. Propagates errors and closes cleanly when tracked promise rejects', asy
 // ---------------------------------------------------------------------------
 // Case 5: destroy() during active stream & active audio
 // ---------------------------------------------------------------------------
-test('5. destroy() during active stream and sound cleans up AudioContext, listeners, and prevents reuse', async () => {
+test('5. destroy() during active stream and sound cleans up AudioContext, listeners, and rejects cleanly', async () => {
   const mount = document.createElement('div');
   const visBefore = document._listenerCount('visibilitychange');
   const closedBefore = audioStats.closedContexts;
@@ -369,11 +388,9 @@ test('5. destroy() during active stream and sound cleans up AudioContext, listen
   assert.equal(document._listenerCount('visibilitychange'), visBefore + 1);
 
   let internalSignal;
-  let finishPending;
   const pending = loader.track(
-    (_update, signal) => new Promise((res) => {
+    (_update, signal) => new Promise(() => {
       internalSignal = signal;
-      finishPending = res;
     }),
     15
   );
@@ -382,7 +399,6 @@ test('5. destroy() during active stream and sound cleans up AudioContext, listen
   const host = mount.children[0];
   assert.equal(host.isConnected, true);
 
-  // Destroy mid-stream while audio is active
   loader.destroy();
 
   assert.equal(host.isConnected, false);
@@ -392,39 +408,14 @@ test('5. destroy() during active stream and sound cleans up AudioContext, listen
   assert.ok(audioStats.stoppedSources >= stoppedBefore + 2);
   assert.throws(() => loader.show(10), /destroyed/);
 
-  finishPending('settled-after-destroy');
-  assert.equal(await pending, 'settled-after-destroy');
+  await assert.rejects(() => pending, { name: 'AbortError' });
 });
 
 // ---------------------------------------------------------------------------
 // Case 6: <litha-coffee-loader> progress updates 4x with showModal() called ONCE
 // ---------------------------------------------------------------------------
 test('6. LithaCoffeeLoaderElement updates progress 4 times while calling showModal() only once', () => {
-  class TestableLithaElement extends LithaCoffeeLoaderElement {
-    constructor() {
-      super();
-      this._attrs = new Map();
-      this._events = [];
-    }
-    hasAttribute(k) { return this._attrs.has(k); }
-    getAttribute(k) { return this._attrs.get(k) ?? null; }
-    setAttribute(k, v) {
-      const old = this._attrs.get(k) ?? null;
-      const next = String(v);
-      this._attrs.set(k, next);
-      this.attributeChangedCallback(k, old, next);
-    }
-    removeAttribute(k) {
-      const old = this._attrs.get(k) ?? null;
-      this._attrs.delete(k);
-      this.attributeChangedCallback(k, old, null);
-    }
-    dispatchEvent(evt) {
-      this._events.push({ type: evt.type, detail: evt.detail });
-      return true;
-    }
-  }
-
+  const TestableLithaElement = createTestableElementClass();
   const el = new TestableLithaElement();
   el._attrs.set('auto-close', 'false');
   el._attrs.set('show-delay', '0');
@@ -433,7 +424,6 @@ test('6. LithaCoffeeLoaderElement updates progress 4 times while calling showMod
   const host = document.body.children[document.body.children.length - 1];
   const dialog = host.shadowRoot.children.find((n) => n.tagName === 'DIALOG');
 
-  // Open once, then update progress 4 times (10 -> 35 -> 70 -> 100)
   el.open = true;
   el.progress = 10;
   el.progress = 35;
@@ -449,7 +439,6 @@ test('6. LithaCoffeeLoaderElement updates progress 4 times while calling showMod
     [10, 35, 70, 100]
   );
 
-  // Internal close must sync open attribute removal and emit litha-close once
   el._loader.hide();
   assert.equal(el.open, false);
   assert.equal(el._events.filter((e) => e.type === 'litha-close').length, 1);
@@ -458,15 +447,15 @@ test('6. LithaCoffeeLoaderElement updates progress 4 times while calling showMod
 });
 
 // ---------------------------------------------------------------------------
-// Case 8: AbortSignal (external + internal + listener cleanup), setTheme('auto'), setBeverage()
+// Case 7: AbortSignal (external + internal + listener cleanup), setTheme('auto'), setBeverage()
 // ---------------------------------------------------------------------------
-test('8. AbortSignal cancellation/cleanup, setTheme("auto") matchMedia binding, and setBeverage()', async () => {
+test('7. AbortSignal cancellation/cleanup, setTheme("auto") matchMedia binding, and setBeverage()', async () => {
   const mount = document.createElement('div');
   const loader = createLithaLoader({ mount, showDelay: 0, autoClose: false });
   const host = mount.children[0];
   const scene = host.shadowRoot.querySelector('.scene');
 
-  // 8a. External AbortSignal cancels tracked operation & cleans up its listener
+  // 7a. External AbortSignal cancels tracked operation & cleans up its listener
   let activeAbortListeners = 0;
   const externalAc = new AbortController();
   const origAdd = externalAc.signal.addEventListener.bind(externalAc.signal);
@@ -488,7 +477,7 @@ test('8. AbortSignal cancellation/cleanup, setTheme("auto") matchMedia binding, 
   assert.equal(observedInternalSignal.aborted, true);
   assert.equal(activeAbortListeners, 0, 'External abort listener must be removed in finally');
 
-  // 8b. Listener cleanup on normal completion
+  // 7b. Listener cleanup on normal completion
   const cleanAc = new AbortController();
   let cleanListeners = 0;
   const addClean = cleanAc.signal.addEventListener.bind(cleanAc.signal);
@@ -498,20 +487,19 @@ test('8. AbortSignal cancellation/cleanup, setTheme("auto") matchMedia binding, 
   await loader.track(async (update) => { update(100); return 'done'; }, { initialPercent: 0, signal: cleanAc.signal });
   assert.equal(cleanListeners, 0, 'Abort listener must be removed after normal completion');
 
-  // 8c. Internal abort triggered by loader.hide()
+  // 7c. Internal abort triggered by loader.hide() on an unresponsive operation (never hangs)
   let hideSignal;
   const hidePending = loader.track(
-    (_update, signal) => new Promise((res) => {
+    (_update, signal) => new Promise(() => {
       hideSignal = signal;
-      signal.addEventListener('abort', () => res('aborted-cleanly'), { once: true });
     }),
     0
   );
   loader.hide();
   assert.equal(hideSignal.aborted, true);
-  assert.equal(await hidePending, 'aborted-cleanly');
+  await assert.rejects(() => hidePending, { name: 'AbortError' });
 
-  // 8d. setTheme('auto') binds/unbinds matchMedia listener dynamically
+  // 7d. setTheme('auto') binds/unbinds matchMedia listener dynamically
   mediaState.matches = false;
   assert.equal(mediaState.listeners.size, 0);
   loader.setTheme('auto');
@@ -526,7 +514,7 @@ test('8. AbortSignal cancellation/cleanup, setTheme("auto") matchMedia binding, 
   assert.equal(mediaState.listeners.size, 0);
   assert.equal(host.getAttribute('data-theme'), 'light');
 
-  // 8e. setBeverage() updates scene dataset cleanly & ignores invalid values
+  // 7e. setBeverage() updates scene dataset cleanly & ignores invalid values
   loader.setBeverage('cappuccino');
   assert.equal(scene.dataset.beverage, 'cappuccino');
   loader.setBeverage('lungo');
@@ -535,4 +523,60 @@ test('8. AbortSignal cancellation/cleanup, setTheme("auto") matchMedia binding, 
   assert.equal(scene.dataset.beverage, 'lungo');
 
   loader.destroy();
+});
+
+// ---------------------------------------------------------------------------
+// Case 8: visibilitychange pauses animation/audio on hidden tab and resumes
+// ---------------------------------------------------------------------------
+test('8. visibilitychange sets data-paused="true" and stops/resumes audio cleanly', () => {
+  const mount = document.createElement('div');
+  const loader = createLithaLoader({ mount, showDelay: 0, sound: true, autoClose: false });
+  const host = mount.children[0];
+
+  loader.show(20);
+  assert.equal(host.getAttribute('data-paused'), null);
+  const startedBefore = audioStats.startedSources;
+
+  document.hidden = true;
+  document.dispatchEvent({ type: 'visibilitychange' });
+  assert.equal(host.getAttribute('data-paused'), 'true');
+
+  document.hidden = false;
+  document.dispatchEvent({ type: 'visibilitychange' });
+  assert.equal(host.getAttribute('data-paused'), null);
+  assert.ok(audioStats.startedSources > startedBefore, 'Audio should resume when tab becomes visible');
+
+  loader.destroy();
+});
+
+// ---------------------------------------------------------------------------
+// Case 9: LithaCoffeeLoaderElement.track() synchronizes open attribute & DOM events
+// ---------------------------------------------------------------------------
+test('9. LithaCoffeeLoaderElement.track() syncs open attribute and emits litha-open, litha-progress, litha-ready, litha-close', async () => {
+  const TestableLithaElement = createTestableElementClass();
+  const el = new TestableLithaElement();
+  el._attrs.set('auto-close', 'false');
+  el._attrs.set('show-delay', '0');
+  el.connectedCallback();
+
+  const res = await el.track(async (update) => {
+    assert.equal(el.open, true);
+    update(45);
+    update(90);
+    return 'wc-tracked';
+  }, 10);
+
+  assert.equal(res, 'wc-tracked');
+  assert.equal(el._events.filter((e) => e.type === 'litha-open').length, 1);
+  assert.equal(el._events.filter((e) => e.type === 'litha-ready').length, 1);
+  assert.deepEqual(
+    el._events.filter((e) => e.type === 'litha-progress').map((e) => e.detail.progress),
+    [10, 45, 90]
+  );
+
+  el._loader.hide();
+  assert.equal(el.open, false);
+  assert.equal(el._events.filter((e) => e.type === 'litha-close').length, 1);
+
+  el.disconnectedCallback();
 });

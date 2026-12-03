@@ -28,6 +28,7 @@ async function main() {
   assert.equal(coreText.includes('will-change'), false, 'dist/litha.js must contain 0 will-change declarations');
   assert.equal(coreText.includes('background-position'), false, 'dist/litha.js must contain 0 background-position animations');
   assert.equal(coreText.includes('backdrop-filter'), false, 'dist/litha.js must contain 0 backdrop-filter declarations');
+  assert.equal(coreText.includes('feGaussianBlur'), false, 'dist/litha.js must contain 0 feGaussianBlur filters');
   assert.ok(elementText.includes('defineLithaLoader'), 'dist/element.js must invoke defineLithaLoader');
 
   // 4. Real bundler tree-shaking verification via esbuild when installed

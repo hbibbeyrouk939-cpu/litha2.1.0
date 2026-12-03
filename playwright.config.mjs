@@ -1,8 +1,9 @@
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './test',
-  testMatch: /.*\.spec\.js$/,
+  testDir: './e2e',
+  testMatch: '**/*.spec.js',
+  testIgnore: ['**/test/**', '**/node_modules/**'],
   timeout: 30000,
   use: {
     baseURL: 'http://127.0.0.1:4173',

@@ -3,7 +3,7 @@ import {
   ECO_ICONS, DEFAULT_ECO_TIPS, SOUND_ICON_OFF, SOUND_ICON_ON,
   buildIllustration, buildMiniGlass, cloneIllustration, cloneMiniGlass, nextUid,
 } from './svg.js';
-import { createAudioEngine } from './audio.js';
+import { createAudioEngine, unrefTimer } from './audio.js';
 
 export const defaultLabels = {
   brand: 'Litha Espresso',
@@ -49,21 +49,41 @@ async function runAbortable(op, cfg, onUp, h) {
   h?.s?.(o.initialPercent ?? null);
   const c = new AbortController();
   h?.c?.(c);
-  let rej;
-  const ap = ext ? new Promise((_, r) => { rej = r; }) : null;
-  const onA = () => { const r = ext.reason ?? abortErr(); if (!c.signal.aborted) c.abort(r); h?.a?.(); rej?.(r); };
-  ext?.addEventListener('abort', onA, { once: true });
+
+  let onInternalAbort;
+  const abortPromise = new Promise((_, reject) => {
+    onInternalAbort = () => reject(c.signal.reason ?? abortErr());
+    if (c.signal.aborted) {
+      onInternalAbort();
+    } else {
+      c.signal.addEventListener('abort', onInternalAbort, { once: true });
+    }
+  });
+
+  const onExternalAbort = () => {
+    const r = ext.reason ?? abortErr();
+    if (!c.signal.aborted) c.abort(r);
+    h?.a?.();
+  };
+  ext?.addEventListener('abort', onExternalAbort, { once: true });
+
+  let opPromise;
   try {
-    const p = Promise.resolve().then(() => (typeof op === 'function' ? op(onUp, c.signal) : op));
-    p.catch(() => {});
-    const res = ap ? await Promise.race([p, ap]) : await p;
+    try {
+      opPromise = Promise.resolve(typeof op === 'function' ? op(onUp, c.signal) : op);
+    } catch (syncErr) {
+      opPromise = Promise.reject(syncErr);
+    }
+    opPromise.catch(() => {});
+    const res = await Promise.race([opPromise, abortPromise]);
     h?.ok?.(c);
     return res;
   } catch (e) {
     h?.err?.(c);
     throw e;
   } finally {
-    ext?.removeEventListener('abort', onA);
+    ext?.removeEventListener('abort', onExternalAbort);
+    c.signal.removeEventListener('abort', onInternalAbort);
     h?.end?.(c);
   }
 }
@@ -170,11 +190,11 @@ export function createLithaLoader(options = {}) {
   const startEco = () => {
     stopEco();
     if (!showEco || eco.length <= 1) return;
-    ecoT = setInterval(() => {
+    ecoT = unrefTimer(setInterval(() => {
       clearTimeout(ecoSwapT);
       et.style.opacity = eis.style.opacity = '0';
-      ecoSwapT = setTimeout(() => { ecoSwapT = null; if (state !== 'running') return; ecoI = (ecoI + 1) % eco.length; renderEco(); et.style.opacity = eis.style.opacity = '1'; }, 180);
-    }, 3400);
+      ecoSwapT = unrefTimer(setTimeout(() => { ecoSwapT = null; if (state !== 'running') return; ecoI = (ecoI + 1) % eco.length; renderEco(); et.style.opacity = eis.style.opacity = '1'; }, 180));
+    }, 3400));
   };
 
   applyTheme(); syncThemeListener(); applyBev(); applyRm(); renderSnd(); renderEco();
@@ -219,7 +239,7 @@ export function createLithaLoader(options = {}) {
       opener = getDeepActiveElement(); dlg.showModal(); render();
       if (document.hidden) { paused = true; sa(host, 'data-paused', 'true'); } else if (snd) audio.start();
     };
-    if (showDelay === 0) open(); else openT = setTimeout(open, showDelay);
+    if (showDelay === 0) open(); else openT = unrefTimer(setTimeout(open, showDelay));
   }
 
   function setProgress(next) {
@@ -236,11 +256,12 @@ export function createLithaLoader(options = {}) {
     pct = 100; state = 'ready';
     if (adaptive) { closeDlg(); setDock(true); ann.textContent = L.ready; }
     render(); onComplete?.();
-    if (options.autoClose !== false) closeT = setTimeout(() => hideInt('auto-close'), closeDelay);
+    if (options.autoClose !== false) closeT = unrefTimer(setTimeout(() => hideInt('auto-close'), closeDelay));
   }
 
   function hideInt(reason = 'programmatic', silent = false) {
-    clearTimeout(openT); clearTimeout(closeT); stopEco(); audio.stop();
+    clearTimeout(openT); clearTimeout(closeT); openT = closeT = undefined;
+    stopEco(); audio.stop();
     const was = state === 'running' || state === 'ready', c = actCtrl; actCtrl = null;
     if (c && !c.signal.aborted) c.abort(abortErr(`Litha loader closed (${reason}).`));
     gen++; if (state !== 'destroyed') state = 'idle';

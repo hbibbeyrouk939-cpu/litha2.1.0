@@ -57,7 +57,29 @@ export class LithaCoffeeLoaderElement extends BaseEl{
     }
     if(p!==null&&p>=100&&!this._completed){this._completed=true;this._loader.complete();this._emit('litha-ready')}
   }
-  track(op,cfg=null){if(!this._loader)this._init();return this._loader.track(op,cfg)}
+  track(op,cfg=null){
+    if(!this._loader)this._init();
+    const o=typeof cfg==='object'&&cfg!==null?cfg:{initialPercent:cfg};
+    if(o.signal?.aborted)return this._loader.track(op,cfg);
+    if(!this._isOpen){
+      this._isOpen=true;this._completed=false;
+      if(!this.hasAttribute('open')){this._syncingClose=true;try{this.setAttribute('open','')}finally{this._syncingClose=false}}
+      this._emit('litha-open');
+      if(o.initialPercent!==undefined&&o.initialPercent!==null)this._emit('litha-progress',{progress:o.initialPercent});
+    }
+    const wrapped=typeof op==='function'?(update,signal)=>op((pct)=>{update(pct);this._emit('litha-progress',{progress:pct})},signal):op;
+    return this._loader.track(wrapped,cfg).then(
+      (res)=>{if(!this._completed){this._completed=true;this._emit('litha-ready')}return res},
+      (err)=>{
+        if(this._isOpen){
+          this._isOpen=this._completed=false;
+          if(this.hasAttribute('open')){this._syncingClose=true;try{this.removeAttribute('open')}finally{this._syncingClose=false}}
+          this._emit('litha-close');
+        }
+        throw err;
+      }
+    );
+  }
 }
 
 export function defineLithaLoader(tag='litha-coffee-loader'){

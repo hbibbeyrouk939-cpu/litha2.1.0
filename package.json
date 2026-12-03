@@ -1,6 +1,6 @@
 {
   "name": "litha-coffee-loading",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Accessible, zero-dependency, GPU-animated espresso loading modal & Web Component crafted for Litha Espresso Chartres (Nuit de l'Info 2026).",
   "type": "module",
   "main": "./dist/litha.js",
@@ -27,8 +27,6 @@
     "dist/element.js",
     "dist/element.js.map",
     "dist/element.d.ts",
-    "README.md",
-    "LICENSE",
     "CHANGELOG.md"
   ],
   "keywords": [
@@ -50,20 +48,23 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hbibbeyrouk939-cpu/litha.git"
+    "url": "git+https://github.com/hbibbeyrouk939-cpu/litha2.1.0.git"
   },
-  "homepage": "https://litha-pi.vercel.app/",
+  "homepage": "https://litha210-yz6z.vercel.app/",
   "bugs": {
-    "url": "https://github.com/hbibbeyrouk939-cpu/litha/issues"
+    "url": "https://github.com/hbibbeyrouk939-cpu/litha2.1.0/issues"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test",
+    "test": "node --test test/ssr.test.js test/litha.test.js",
+    "test:ssr": "node --test test/ssr.test.js",
+    "test:unit": "node --test test/litha.test.js",
+    "test:treeshake": "node test/treeshake-check.mjs",
     "test:e2e": "playwright test",
+    "validate:pkg": "npm pack --dry-run && npx --yes publint && npx --yes @arethetypeswrong/cli --pack --profile esm-only",
     "pack:check": "npm pack --dry-run",
     "pack": "npm pack",
-    "prepublishOnly": "npm run build && npm test && npm run test:treeshake",
-    "test:treeshake": "node test/treeshake-check.mjs"
+    "prepublishOnly": "npm run build && npm test && npm run test:treeshake && npm run validate:pkg"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
