@@ -1,6 +1,6 @@
 import { applyStyles } from './styles.js';
 import {
-  ECO_ICONS, DEFAULT_ECO_TIPS, SOUND_ICON_OFF, SOUND_ICON_ON,
+  ECO_ICONS, DEFAULT_ECO_TIPS, DEFAULT_FUN_TIPS, SOUND_ICON_OFF, SOUND_ICON_ON,
   buildIllustration, buildMiniGlass, cloneIllustration, cloneMiniGlass, nextUid,
 } from './svg.js';
 import { createAudioEngine, unrefTimer } from './audio.js';
@@ -105,7 +105,21 @@ export function createLithaLoader(options = {}) {
   const uid = nextUid('litha');
   const L = { ...defaultLabels, ...options.labels };
   const hasCus = Array.isArray(options.ecoTips) && options.ecoTips.length > 0;
-  const eco = hasCus ? options.ecoTips : L.motto ? [{ icon: 'cup', text: L.motto }, ...DEFAULT_ECO_TIPS] : DEFAULT_ECO_TIPS;
+  const msgMode = options.messageMode === 'fun' || options.messageMode === 'rse' ? options.messageMode : 'mixed';
+  const buildTips = () => {
+    if (hasCus) return options.ecoTips;
+    if (msgMode === 'fun') return DEFAULT_FUN_TIPS;
+    const base = L.motto ? [{ icon: 'cup', text: L.motto }] : [];
+    if (msgMode === 'rse') return [...base, ...DEFAULT_ECO_TIPS];
+    const mixed = [...base];
+    const maxLen = Math.max(DEFAULT_FUN_TIPS.length, DEFAULT_ECO_TIPS.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (DEFAULT_FUN_TIPS[i]) mixed.push(DEFAULT_FUN_TIPS[i]);
+      if (DEFAULT_ECO_TIPS[i]) mixed.push(DEFAULT_ECO_TIPS[i]);
+    }
+    return mixed;
+  };
+  const eco = buildTips();
   const showEco = options.showEcoTips !== false;
   const adaptive = options.presentation === 'adaptive';
   const closeDelay = Number.isFinite(options.closeDelay) ? Math.max(0, options.closeDelay) : 1250;

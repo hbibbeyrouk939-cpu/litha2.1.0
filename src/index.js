@@ -4,7 +4,7 @@ import { createCoffeePreview } from './preview.js';
 export { createLithaLoader, createCoffeePreview };
 
 const BaseEl=typeof HTMLElement!=='undefined'?HTMLElement:class{};
-const REINIT=['presentation','show-eco-tips','auto-close','show-delay','close-delay'];
+const REINIT=['presentation','show-eco-tips','message-mode','auto-close','show-delay','close-delay'];
 
 export class LithaCoffeeLoaderElement extends BaseEl{
   static get observedAttributes(){return['open','progress','theme','beverage',...REINIT,'sound']}
@@ -30,7 +30,7 @@ export class LithaCoffeeLoaderElement extends BaseEl{
     this._loader=createLithaLoader({
       theme:this.theme,beverage:this.beverage,
       presentation:this.getAttribute('presentation')==='adaptive'?'adaptive':'modal',
-      showEcoTips:this.getAttribute('show-eco-tips')!=='false',
+      showEcoTips:this.getAttribute('show-eco-tips')!=='false',messageMode:this.getAttribute('message-mode')||'mixed',
       sound:this.hasAttribute('sound')&&this.getAttribute('sound')!=='false',
       autoClose:this.getAttribute('auto-close')!=='false',
       showDelay:Number.isFinite(sd)&&this.hasAttribute('show-delay')?sd:0,

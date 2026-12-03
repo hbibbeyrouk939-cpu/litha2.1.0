@@ -3,6 +3,7 @@ export type LithaBeverage = 'espresso' | 'lungo' | 'cappuccino';
 export type LithaPresentation = 'modal' | 'adaptive';
 export type LithaEcoIcon = 'cup' | 'wood' | 'sail' | 'leaf' | 'handshake';
 export type LithaDismissReason = 'dismiss' | 'action';
+export type LithaMessageMode = 'mixed' | 'rse' | 'fun';
 
 export interface LithaEcoTip {
   icon?: LithaEcoIcon;
@@ -50,6 +51,7 @@ export interface LithaLoaderOptions {
   paper?: string;
   labels?: LithaLabels;
   showEcoTips?: boolean;
+  messageMode?: LithaMessageMode;
   ecoTips?: LithaEcoTip[];
   sound?: boolean;
   showDelay?: number;

@@ -619,3 +619,52 @@ test('10. Procedural audio uses triangle pump, modulates filters with progress, 
 
   loader.destroy();
 });
+
+// ---------------------------------------------------------------------------
+// Case 11: messageMode ('fun' | 'rse' | 'mixed') & custom accent/paper/labels
+// ---------------------------------------------------------------------------
+test('11. Supports messageMode (fun, rse, mixed) and custom accent, paper, and labels', () => {
+  const mount = document.createElement('div');
+
+  // 11a. Fun mode displays humorous dev-coffee message immediately
+  const funLoader = createLithaLoader({
+    mount,
+    showDelay: 0,
+    autoClose: false,
+    messageMode: 'fun',
+    accent: '#D97706',
+    paper: '#FFFDF7',
+    labels: { title: 'Pause café personnalisée' },
+  });
+  const funHost = mount.children[0];
+  const funText = funHost.shadowRoot.querySelector('.eco-text').textContent;
+  const funTitle = funHost.shadowRoot.querySelector('h2');
+  funLoader.show(20);
+  assert.ok(
+    /9 bars|arabica|caféine|npm install/i.test(funText),
+    `Expected humorous dev-coffee message in fun mode, got: ${funText}`
+  );
+  assert.equal(funHost.style.getPropertyValue('--litha-accent'), '#D97706');
+  assert.equal(funHost.style.getPropertyValue('--litha-paper'), '#FFFDF7');
+  assert.equal(funTitle.textContent, 'Pause café personnalisée');
+  funLoader.destroy();
+
+  // 11b. RSE mode starts with motto or official Litha RSE copy
+  const rseLoader = createLithaLoader({ mount, showDelay: 0, autoClose: false, messageMode: 'rse' });
+  const rseHost = mount.children[1];
+  const rseText = rseHost.shadowRoot.querySelector('.eco-text').textContent;
+  assert.ok(rseText.length > 10);
+  assert.equal(/npm install|arabica compilé/i.test(rseText), false);
+  rseLoader.destroy();
+
+  // 11c. Web Component supports message-mode="fun" attribute
+  const TestableLithaElement = createTestableElementClass();
+  const el = new TestableLithaElement();
+  el._attrs.set('message-mode', 'fun');
+  el._attrs.set('auto-close', 'false');
+  el.connectedCallback();
+  const wcHost = document.body.children[document.body.children.length - 1];
+  const wcEco = wcHost.shadowRoot.querySelector('.eco-text').textContent;
+  assert.ok(/9 bars|arabica|caféine|npm install/i.test(wcEco), `Expected fun message on Web Component, got: ${wcEco}`);
+  el.disconnectedCallback();
+});

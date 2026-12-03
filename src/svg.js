@@ -19,6 +19,13 @@ export const DEFAULT_ECO_TIPS=[
   {icon:'handshake',text:'Rémunération équitable des producteurs · Made with respect.'},
 ];
 
+export const DEFAULT_FUN_TIPS=[
+  {icon:'cup',text:'Injection de 9 bars de pression sur le serveur…'},
+  {icon:'cup',text:'0 bug détecté, 100 % arabica compilé dans le DOM.'},
+  {icon:'cup',text:'Sans caféine, ce composant risque de passer en mode veille.'},
+  {icon:'cup',text:'Extraction plus rapide qu’un npm install… promis !'},
+];
+
 const SND='<path d="M11 5 6 9H3v6h3l5 4V5z"/>';
 export const SOUND_ICON_OFF=iconSvg('',18,`${SND}<path d="m22 9-6 6m0-6 6 6"/>`);
 export const SOUND_ICON_ON=iconSvg('',18,`${SND}<path d="M15.5 8.5a5 5 0 0 1 0 7m3.3-9.7a9 9 0 0 1 0 12.4"/>`);
