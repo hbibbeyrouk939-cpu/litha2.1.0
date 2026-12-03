@@ -59,7 +59,7 @@ for (const vp of VIEWPORTS) {
         page.evaluate(() => {
           const hosts = [...document.body.children].filter((el) => el.shadowRoot?.querySelector('dialog[open]'));
           const dlg = hosts[hosts.length - 1]?.shadowRoot?.querySelector('dialog[open]');
-          return dlg ? dlg.getBoundingClientRect().height : 0;
+          return dlg ? dlg.offsetHeight : 0;
         });
 
       const heightAt0 = await getDialogHeight();
